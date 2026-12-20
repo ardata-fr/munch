@@ -17,13 +17,11 @@
 #' @section Limitations:
 #'
 #' Only graphics devices that support 'systemfonts' are compatible:
-#' 'ragg', 'svglite', or 'ggiraph'. The [cairo_pdf()] device is also
-#' supported when fonts are installed at the system level, except on
-#' Windows, where it does not apply the kerning of the fonts: words are
-#' drawn wider than measured.
-#' Standard R devices ([pdf()], [png()], [jpeg()]) are not compatible
-#' but can still produce correct output if fonts are made available
-#' to the device (e.g. via 'extrafont'). See `vignette("font-recipes")`
+#' 'ragg', 'svglite', or 'ggiraph'. Other devices ([pdf()],
+#' [cairo_pdf()], [png()], [jpeg()]) may find other fonts, or draw them with
+#' other widths than measured, so that labels can be shifted; [pdf()] can
+#' still be used if the fonts are made available to it (e.g. via
+#' 'extrafont'). See `vignette("font-recipes")`
 #' for details.
 #'
 #' Equations, written `$...$` and `$$...$$` in markdown (as in Pandoc) or
@@ -77,9 +75,7 @@ NULL
 #' Check if the current graphics device is compatible with munch
 #'
 #' Warns if the current device is not known to support
-#' systemfonts (ragg, svglite, ggiraph, cairo_pdf), or if it is
-#' `cairo_pdf()` in a build of R without 'Pango', where words are drawn
-#' without the kerning applied by the measures.
+#' systemfonts (ragg, svglite, ggiraph).
 #'
 #' @return NULL invisibly.
 #' @noRd
@@ -115,29 +111,7 @@ check_device_compatibility <- function() {
     logical(1)
   ))
 
-  if (startsWith(dev_name, "cairo_pdf")) {
-    if (!cairo_has_pango()) {
-      cli::cli_warn(
-        c(
-          "!" = paste0(
-            "{.fun cairo_pdf} does not kern in this build of R ",
-            "(no {.pkg Pango}, as on Windows): words are drawn wider than ",
-            "{.pkg munch} measures them."
-          ),
-          "i" = "Recommended devices: {.pkg ragg}, {.pkg svglite}, {.pkg ggiraph}."
-        ),
-        .frequency = "once",
-        .frequency_id = "munch_device_cairo_kerning"
-      )
-    }
-    return(invisible(NULL))
-  }
-
   if (!is_compatible) {
-    recommended <- "{.pkg ragg}, {.pkg svglite}, {.pkg ggiraph}"
-    if (cairo_has_pango()) {
-      recommended <- paste0(recommended, ", {.fun cairo_pdf}")
-    }
     cli::cli_warn(
       c(
         "!" = paste0(
@@ -148,7 +122,7 @@ check_device_compatibility <- function() {
           "{.pkg munch} uses {.pkg systemfonts} and works best ",
           "with compatible devices."
         ),
-        "i" = paste0("Recommended devices: ", recommended, ".")
+        "i" = "Recommended devices: {.pkg ragg}, {.pkg svglite}, {.pkg ggiraph}."
       ),
       .frequency = "once",
       .frequency_id = "munch_device_compat"
@@ -156,15 +130,4 @@ check_device_compatibility <- function() {
   }
 
   invisible(NULL)
-}
-
-#' Does R draw the text of Cairo devices with Pango?
-#'
-#' Without 'Pango' (Windows builds of R), Cairo devices draw text with the
-#' 'toy' interface of Cairo, which does not kern.
-#'
-#' @return A logical.
-#' @noRd
-cairo_has_pango <- function() {
-  isTRUE(nzchar(grDevices::grSoftVersion()["pango"]))
 }

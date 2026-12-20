@@ -37,18 +37,10 @@ with_cairo_pdf <- function(code) {
   force(code)
 }
 
-test_that("cairo_pdf() is accepted when R draws its text with Pango", {
-  local_mocked_bindings(cairo_has_pango = function() TRUE)
-  with_cairo_pdf({
-    expect_no_warning(munch:::check_device_compatibility())
-  })
-})
-
-test_that("cairo_pdf() without Pango warns that it does not kern", {
-  local_mocked_bindings(cairo_has_pango = function() FALSE)
+test_that("cairo_pdf() warns, as other devices than ragg, svglite and ggiraph", {
   withr::local_options(rlib_warning_verbosity = "verbose")
   with_cairo_pdf({
-    expect_warning(munch:::check_device_compatibility(), "does not kern")
+    expect_warning(munch:::check_device_compatibility(), "Recommended devices")
   })
 })
 

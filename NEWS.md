@@ -1,5 +1,17 @@
 # munch 0.0.5
 
+## Changes
+
+- `cairo_pdf()` now gives the same warning as the other devices that do not
+find fonts with 'systemfonts': Cairo rounds the advance of each glyph to a
+whole point, so that a text can be drawn narrower or wider than measured (a
+line of "i" in Arial 11 pt, 18% narrower). The recommended devices are
+'ragg', 'svglite' and 'ggiraph'.
+- The vignettes were revised: the markdown syntax is described in full
+(strikethrough, links, images, equations), `munch_annotation()` and the use
+of a column of markdown in 'flextable' are shown, and `vignette("font-recipes")`
+starts with the rule to follow.
+
 ## Bug fixes
 
 - `as_paragraph_md()`: an image was written as "character(0)" in the
