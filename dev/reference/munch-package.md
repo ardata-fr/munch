@@ -26,16 +26,14 @@ and custom colors not available in markdown).
 ## Limitations
 
 Only graphics devices that support 'systemfonts' are compatible: 'ragg',
-'svglite', or 'ggiraph'. The
-[`cairo_pdf()`](https://rdrr.io/r/grDevices/cairo.html) device is also
-supported when fonts are installed at the system level, except on
-Windows, where it does not apply the kerning of the fonts: words are
-drawn wider than measured. Standard R devices
+'svglite', or 'ggiraph'. Other devices
 ([`pdf()`](https://rdrr.io/r/grDevices/pdf.html),
+[`cairo_pdf()`](https://rdrr.io/r/grDevices/cairo.html),
 [`png()`](https://rdrr.io/r/grDevices/png.html),
-[`jpeg()`](https://rdrr.io/r/grDevices/png.html)) are not compatible but
-can still produce correct output if fonts are made available to the
-device (e.g. via 'extrafont'). See
+[`jpeg()`](https://rdrr.io/r/grDevices/png.html)) may find other fonts,
+or draw them with other widths than measured, so that labels can be
+shifted; [`pdf()`](https://rdrr.io/r/grDevices/pdf.html) can still be
+used if the fonts are made available to it (e.g. via 'extrafont'). See
 [`vignette("font-recipes")`](https://ardata-fr.github.io/munch/dev/articles/font-recipes.md)
 for details.
 

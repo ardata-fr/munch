@@ -11,16 +11,19 @@ fset <- font_set_liberation()
 set_flextable_defaults(font.family = "Liberation Sans")
 # text properties with a monospace font for inline code
 lib_props <- default_text_props(code_font_family = "Liberation Mono")
+img_path <- file.path(R.home("doc"), "html", "logo.jpg")
 ```
 
-This vignette covers advanced topics: creating grobs directly,
-configuring text properties, embedding images, and ‘flextable’
-integration.
+This vignette covers the use of ‘munch’ outside the theme of a plot:
+drawing grobs with ‘grid’, setting the text properties, placing images,
+and writing markdown in ‘flextable’ tables.
 
 ## Creating grobs with md_grob()
 
 [`md_grob()`](https://ardata-fr.github.io/munch/dev/reference/md_grob.md)
-converts markdown text to a grid graphics object (grob).
+converts markdown text to a grid graphical object (grob). The markdown
+syntax is the one described in
+[`vignette("using-ggplot2")`](https://ardata-fr.github.io/munch/dev/articles/using-ggplot2.md).
 
 ### Basic usage
 
@@ -36,7 +39,7 @@ grid.draw(gr)
 
 ### Positioning and justification
 
-Control position with `x`, `y`, `hjust`, `vjust`:
+Control the position with `x`, `y`, `hjust` and `vjust`:
 
 ``` r
 
@@ -56,7 +59,7 @@ grid.draw(gr3)
 
 ### Automatic text wrapping
 
-Use `width` to enable line wrapping:
+With `width`, in inches, the text wraps to this width:
 
 ``` r
 
@@ -75,8 +78,10 @@ grid.draw(gr)
 ## Creating grobs with chunks_grob()
 
 [`chunks_grob()`](https://ardata-fr.github.io/munch/dev/reference/chunks_grob.md)
-converts ‘flextable’ paragraph objects to grobs. Use this when you need
-superscripts, subscripts, or custom colors.
+converts a paragraph of ‘flextable’, built with
+[`as_paragraph()`](https://davidgohel.github.io/flextable/reference/as_paragraph.html),
+to a grob. Use it for what markdown cannot express, such as coloured or
+highlighted text, or for a paragraph built by code.
 
 ``` r
 
@@ -133,9 +138,8 @@ grid.draw(gr)
 
 ## Configuring text properties
 
-Use
 [`default_text_props()`](https://ardata-fr.github.io/munch/dev/reference/default_text_props.md)
-to customize font size, family, and color:
+sets the font size, family and colour of the text:
 
 ``` r
 
@@ -160,14 +164,16 @@ grid.draw(gr)
 |----|----|----|
 | `font_size` | Font size in points | from [`get_flextable_defaults()`](https://davidgohel.github.io/flextable/reference/get_flextable_defaults.html) |
 | `font_family` | Font family | from [`get_flextable_defaults()`](https://davidgohel.github.io/flextable/reference/get_flextable_defaults.html) |
-| `font_color` | Text color | from [`get_flextable_defaults()`](https://davidgohel.github.io/flextable/reference/get_flextable_defaults.html) |
+| `font_color` | Text colour | from [`get_flextable_defaults()`](https://davidgohel.github.io/flextable/reference/get_flextable_defaults.html) |
 | `code_font_family` | Font for inline code | “mono” |
 | `line_spacing` | Line spacing, a multiple of the single line spacing of the font | from [`get_flextable_defaults()`](https://davidgohel.github.io/flextable/reference/get_flextable_defaults.html) |
-| `img_baseline_ratio` | Image vertical alignment | 0.15 |
+| `img_baseline_ratio` | Vertical alignment of images (see below) | 0.15 |
+| `bold`, `italic` | Default face of the text | `FALSE` |
 
 ### Integration with flextable theming
 
-Text properties can also be set globally via ‘flextable’:
+The properties that are not given are taken from the defaults of
+‘flextable’, so they can be set once for the whole session:
 
 ``` r
 
@@ -195,11 +201,10 @@ do.call(set_flextable_defaults, old)
 
 ### In markdown
 
-Use standard markdown image syntax:
+The markdown syntax `![](path)` places an image whose height is twice
+the font size:
 
 ``` r
-
-img_path <- file.path(R.home("doc"), "html", "logo.jpg")
 
 text_with_img <- sprintf("The R logo: ![](%s) in text.", img_path)
 
@@ -213,13 +218,10 @@ grid.draw(gr)
 
 ### With flextable chunks
 
-Use
 [`as_image()`](https://davidgohel.github.io/flextable/reference/as_image.html)
-for explicit size control:
+places an image of a given size, in inches:
 
 ``` r
-
-img_path <- file.path(R.home("doc"), "html", "logo.jpg")
 
 chunks <- as_paragraph(
   as_chunk("The R logo "),
@@ -237,12 +239,14 @@ grid.draw(gr)
 
 ### Image baseline alignment
 
-The `img_baseline_ratio` parameter controls vertical image alignment:
+`img_baseline_ratio` is the part of the height of an image placed below
+the baseline of the text:
 
-- `0`: Image bottom at text baseline
-- `0.15`: (default) Similar to text descent proportions
-- `0.35`: Image centered on text vertical center
-- `0.5`: Image centered on baseline
+- `0`: the image sits on the baseline;
+- `0.15` (default): the image goes below the baseline about as far as
+  letters such as “p” or “g”;
+- `0.35`: the image is roughly centred on the text;
+- `0.5`: the image is centred on the baseline.
 
 ``` r
 
@@ -261,9 +265,13 @@ grid.draw(gr)
 
 ## Using grobs in ggplot2
 
-Use
 [`annotation_custom()`](https://ggplot2.tidyverse.org/reference/annotation_custom.html)
-to add grobs to ggplot2:
+places a grob in a ‘ggplot2’ plot, between given coordinates. For labels
+placed at data coordinates,
+[`geom_text_md()`](https://ardata-fr.github.io/munch/dev/reference/geom_text_md.md)
+and
+[`geom_label_md()`](https://ardata-fr.github.io/munch/dev/reference/geom_label_md.md)
+are simpler.
 
 ``` r
 
@@ -287,11 +295,14 @@ ggplot(mtcars, aes(mpg, wt)) +
 
 ![](advanced-usage_files/figure-html/annotation-custom-1.png)
 
-## Flextable integration
+## Markdown in flextable tables
 
-Use
 [`as_paragraph_md()`](https://ardata-fr.github.io/munch/dev/reference/as_paragraph_md.md)
-for markdown in table cells:
+converts markdown to a paragraph of ‘flextable’. Use it with
+[`mk_par()`](https://davidgohel.github.io/flextable/reference/compose.html),
+[`compose()`](https://davidgohel.github.io/flextable/reference/compose.html)
+or
+[`add_header_lines()`](https://davidgohel.github.io/flextable/reference/add_header_lines.html):
 
 ``` r
 
@@ -306,3 +317,40 @@ autofit(ft)
 | 5.1          | 3.5         | 1.4          | 0.2         | setosa  |
 | 4.9          | 3.0         | 1.4          | 0.2         | setosa  |
 | 4.7          | 3.2         | 1.3          | 0.2         | setosa  |
+
+Like
+[`as_paragraph()`](https://davidgohel.github.io/flextable/reference/as_paragraph.html),
+it is vectorised: each element gives the paragraph of one row, so a
+column of markdown can fill a column of the table.
+
+``` r
+
+dat <- data.frame(
+  species = c("setosa", "versicolor", "virginica"),
+  note = c(
+    "*Iris setosa*, the **smallest** petals",
+    "*Iris versicolor*, petals of 4 to 5 cm",
+    "*Iris virginica*, the **largest** petals, up to 17 cm^2^"
+  )
+)
+
+ft <- flextable(dat)
+ft <- mk_par(ft, j = "note", value = as_paragraph_md(note))
+autofit(ft)
+```
+
+| species    | note                                             |
+|------------|--------------------------------------------------|
+| setosa     | Iris setosa, the smallest petals                 |
+| versicolor | Iris versicolor, petals of 4 to 5 cm             |
+| virginica  | Iris virginica, the largest petals, up to 17 cm2 |
+
+The table is then written in HTML, Word, PowerPoint, PDF or RTF by
+‘flextable’. Images keep their alternative text (`![alt text](path)`) in
+HTML, and equations need the package ‘equatags’.
+
+Inline code takes the font given by `font_family_mono`. Give it the name
+of a real font, such as `"Liberation Mono"` or `"Courier New"`: its
+default, `"mono"`, is a generic name of R that not every output
+understands: the PDF output of ‘flextable’, compiled with XeLaTeX, fails
+with it.

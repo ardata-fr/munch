@@ -7,7 +7,7 @@
 <title>Advanced usage • munch</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Open_Sans-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Open_Sans-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Advanced usage">
@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">munch</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.0.5.001</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.0.5.002</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,15 +80,17 @@
 <span><span class="va">fset</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://davidgohel.github.io/gdtools/reference/font_set_liberation.html" class="external-link">font_set_liberation</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://davidgohel.github.io/flextable/reference/set_flextable_defaults.html" class="external-link">set_flextable_defaults</a></span><span class="op">(</span>font.family <span class="op">=</span> <span class="st">"Liberation Sans"</span><span class="op">)</span></span>
 <span><span class="co"># text properties with a monospace font for inline code</span></span>
-<span><span class="va">lib_props</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/default_text_props.html">default_text_props</a></span><span class="op">(</span>code_font_family <span class="op">=</span> <span class="st">"Liberation Mono"</span><span class="op">)</span></span></code></pre></div>
-<p>This vignette covers advanced topics: creating grobs directly,
-configuring text properties, embedding images, and ‘flextable’
-integration.</p>
+<span><span class="va">lib_props</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/default_text_props.html">default_text_props</a></span><span class="op">(</span>code_font_family <span class="op">=</span> <span class="st">"Liberation Mono"</span><span class="op">)</span></span>
+<span><span class="va">img_path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Rhome.html" class="external-link">R.home</a></span><span class="op">(</span><span class="st">"doc"</span><span class="op">)</span>, <span class="st">"html"</span>, <span class="st">"logo.jpg"</span><span class="op">)</span></span></code></pre></div>
+<p>This vignette covers the use of ‘munch’ outside the theme of a plot:
+drawing grobs with ‘grid’, setting the text properties, placing images,
+and writing markdown in ‘flextable’ tables.</p>
 <div class="section level2">
 <h2 id="creating-grobs-with-md_grob">Creating grobs with md_grob()<a class="anchor" aria-label="anchor" href="#creating-grobs-with-md_grob"></a>
 </h2>
-<p><code><a href="../reference/md_grob.html">md_grob()</a></code> converts markdown text to a grid graphics
-object (grob).</p>
+<p><code><a href="../reference/md_grob.html">md_grob()</a></code> converts markdown text to a grid graphical
+object (grob). The markdown syntax is the one described in
+<code><a href="../articles/using-ggplot2.html">vignette("using-ggplot2")</a></code>.</p>
 <div class="section level3">
 <h3 id="basic-usage">Basic usage<a class="anchor" aria-label="anchor" href="#basic-usage"></a>
 </h3>
@@ -102,8 +104,8 @@ object (grob).</p>
 <div class="section level3">
 <h3 id="positioning-and-justification">Positioning and justification<a class="anchor" aria-label="anchor" href="#positioning-and-justification"></a>
 </h3>
-<p>Control position with <code>x</code>, <code>y</code>,
-<code>hjust</code>, <code>vjust</code>:</p>
+<p>Control the position with <code>x</code>, <code>y</code>,
+<code>hjust</code> and <code>vjust</code>:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/grid/grid.newpage.html" class="external-link">grid.newpage</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
@@ -120,7 +122,7 @@ object (grob).</p>
 <div class="section level3">
 <h3 id="automatic-text-wrapping">Automatic text wrapping<a class="anchor" aria-label="anchor" href="#automatic-text-wrapping"></a>
 </h3>
-<p>Use <code>width</code> to enable line wrapping:</p>
+<p>With <code>width</code>, in inches, the text wraps to this width:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">long_text</span> <span class="op">&lt;-</span> <span class="st">"This is a **long text** that will be automatically</span></span>
 <span><span class="st">wrapped across multiple lines using the `width` parameter."</span></span>
@@ -136,9 +138,10 @@ object (grob).</p>
 <div class="section level2">
 <h2 id="creating-grobs-with-chunks_grob">Creating grobs with chunks_grob()<a class="anchor" aria-label="anchor" href="#creating-grobs-with-chunks_grob"></a>
 </h2>
-<p><code><a href="../reference/chunks_grob.html">chunks_grob()</a></code> converts ‘flextable’ paragraph objects to
-grobs. Use this when you need superscripts, subscripts, or custom
-colors.</p>
+<p><code><a href="../reference/chunks_grob.html">chunks_grob()</a></code> converts a paragraph of ‘flextable’, built
+with <code><a href="https://davidgohel.github.io/flextable/reference/as_paragraph.html" class="external-link">as_paragraph()</a></code>, to a grob. Use it for what markdown
+cannot express, such as coloured or highlighted text, or for a paragraph
+built by code.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">chunks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_paragraph.html" class="external-link">as_paragraph</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_chunk.html" class="external-link">as_chunk</a></span><span class="op">(</span><span class="st">"E = mc"</span><span class="op">)</span>,</span>
@@ -188,8 +191,8 @@ colors.</p>
 <div class="section level2">
 <h2 id="configuring-text-properties">Configuring text properties<a class="anchor" aria-label="anchor" href="#configuring-text-properties"></a>
 </h2>
-<p>Use <code><a href="../reference/default_text_props.html">default_text_props()</a></code> to customize font size, family,
-and color:</p>
+<p><code><a href="../reference/default_text_props.html">default_text_props()</a></code> sets the font size, family and
+colour of the text:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">props</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/default_text_props.html">default_text_props</a></span><span class="op">(</span></span>
 <span>  font_size <span class="op">=</span> <span class="fl">14</span>,</span>
@@ -232,7 +235,7 @@ and color:</p>
 </tr>
 <tr class="odd">
 <td><code>font_color</code></td>
-<td>Text color</td>
+<td>Text colour</td>
 <td>from <code><a href="https://davidgohel.github.io/flextable/reference/get_flextable_defaults.html" class="external-link">get_flextable_defaults()</a></code>
 </td>
 </tr>
@@ -249,8 +252,15 @@ and color:</p>
 </tr>
 <tr class="even">
 <td><code>img_baseline_ratio</code></td>
-<td>Image vertical alignment</td>
+<td>Vertical alignment of images (see below)</td>
 <td>0.15</td>
+</tr>
+<tr class="odd">
+<td>
+<code>bold</code>, <code>italic</code>
+</td>
+<td>Default face of the text</td>
+<td><code>FALSE</code></td>
 </tr>
 </tbody>
 </table>
@@ -258,7 +268,8 @@ and color:</p>
 <div class="section level3">
 <h3 id="integration-with-flextable-theming">Integration with flextable theming<a class="anchor" aria-label="anchor" href="#integration-with-flextable-theming"></a>
 </h3>
-<p>Text properties can also be set globally via ‘flextable’:</p>
+<p>The properties that are not given are taken from the defaults of
+‘flextable’, so they can be set once for the whole session:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">old</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/set_flextable_defaults.html" class="external-link">set_flextable_defaults</a></span><span class="op">(</span></span>
 <span>  font.size <span class="op">=</span> <span class="fl">14</span>,</span>
@@ -282,11 +293,10 @@ and color:</p>
 <div class="section level3">
 <h3 id="in-markdown">In markdown<a class="anchor" aria-label="anchor" href="#in-markdown"></a>
 </h3>
-<p>Use standard markdown image syntax:</p>
+<p>The markdown syntax <code>![](path)</code> places an image whose
+height is twice the font size:</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">img_path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Rhome.html" class="external-link">R.home</a></span><span class="op">(</span><span class="st">"doc"</span><span class="op">)</span>, <span class="st">"html"</span>, <span class="st">"logo.jpg"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">text_with_img</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"The R logo: ![](%s) in text."</span>, <span class="va">img_path</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">text_with_img</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"The R logo: ![](%s) in text."</span>, <span class="va">img_path</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">gr</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/md_grob.html">md_grob</a></span><span class="op">(</span><span class="va">text_with_img</span><span class="op">)</span></span>
 <span></span>
@@ -297,11 +307,10 @@ and color:</p>
 <div class="section level3">
 <h3 id="with-flextable-chunks">With flextable chunks<a class="anchor" aria-label="anchor" href="#with-flextable-chunks"></a>
 </h3>
-<p>Use <code><a href="https://davidgohel.github.io/flextable/reference/as_image.html" class="external-link">as_image()</a></code> for explicit size control:</p>
+<p><code><a href="https://davidgohel.github.io/flextable/reference/as_image.html" class="external-link">as_image()</a></code> places an image of a given size, in
+inches:</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">img_path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Rhome.html" class="external-link">R.home</a></span><span class="op">(</span><span class="st">"doc"</span><span class="op">)</span>, <span class="st">"html"</span>, <span class="st">"logo.jpg"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">chunks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_paragraph.html" class="external-link">as_paragraph</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="va">chunks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_paragraph.html" class="external-link">as_paragraph</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_chunk.html" class="external-link">as_chunk</a></span><span class="op">(</span><span class="st">"The R logo "</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_image.html" class="external-link">as_image</a></span><span class="op">(</span>src <span class="op">=</span> <span class="va">img_path</span>, width <span class="op">=</span> <span class="fl">0.3</span>, height <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_chunk.html" class="external-link">as_chunk</a></span><span class="op">(</span><span class="st">" is iconic."</span><span class="op">)</span></span>
@@ -316,18 +325,18 @@ and color:</p>
 <div class="section level3">
 <h3 id="image-baseline-alignment">Image baseline alignment<a class="anchor" aria-label="anchor" href="#image-baseline-alignment"></a>
 </h3>
-<p>The <code>img_baseline_ratio</code> parameter controls vertical image
-alignment:</p>
+<p><code>img_baseline_ratio</code> is the part of the height of an image
+placed below the baseline of the text:</p>
 <ul>
 <li>
-<code>0</code>: Image bottom at text baseline</li>
+<code>0</code>: the image sits on the baseline;</li>
 <li>
-<code>0.15</code>: (default) Similar to text descent
-proportions</li>
+<code>0.15</code> (default): the image goes below the baseline about
+as far as letters such as “p” or “g”;</li>
 <li>
-<code>0.35</code>: Image centered on text vertical center</li>
+<code>0.35</code>: the image is roughly centred on the text;</li>
 <li>
-<code>0.5</code>: Image centered on baseline</li>
+<code>0.5</code>: the image is centred on the baseline.</li>
 </ul>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">props</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/default_text_props.html">default_text_props</a></span><span class="op">(</span>img_baseline_ratio <span class="op">=</span> <span class="fl">0.35</span><span class="op">)</span></span>
@@ -345,7 +354,10 @@ proportions</li>
 <div class="section level2">
 <h2 id="using-grobs-in-ggplot2">Using grobs in ggplot2<a class="anchor" aria-label="anchor" href="#using-grobs-in-ggplot2"></a>
 </h2>
-<p>Use <code><a href="https://ggplot2.tidyverse.org/reference/annotation_custom.html" class="external-link">annotation_custom()</a></code> to add grobs to ggplot2:</p>
+<p><code><a href="https://ggplot2.tidyverse.org/reference/annotation_custom.html" class="external-link">annotation_custom()</a></code> places a grob in a ‘ggplot2’ plot,
+between given coordinates. For labels placed at data coordinates,
+<code><a href="../reference/geom_text_md.html">geom_text_md()</a></code> and <code><a href="../reference/geom_label_md.html">geom_label_md()</a></code> are
+simpler.</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
@@ -366,9 +378,11 @@ proportions</li>
 <p><img src="advanced-usage_files/figure-html/annotation-custom-1.png" class="r-plt" alt="" width="100%"></p>
 </div>
 <div class="section level2">
-<h2 id="flextable-integration">Flextable integration<a class="anchor" aria-label="anchor" href="#flextable-integration"></a>
+<h2 id="markdown-in-flextable-tables">Markdown in flextable tables<a class="anchor" aria-label="anchor" href="#markdown-in-flextable-tables"></a>
 </h2>
-<p>Use <code><a href="../reference/as_paragraph_md.html">as_paragraph_md()</a></code> for markdown in table cells:</p>
+<p><code><a href="../reference/as_paragraph_md.html">as_paragraph_md()</a></code> converts markdown to a paragraph of
+‘flextable’. Use it with <code><a href="https://davidgohel.github.io/flextable/reference/compose.html" class="external-link">mk_par()</a></code>, <code><a href="https://davidgohel.github.io/flextable/reference/compose.html" class="external-link">compose()</a></code>
+or <code><a href="https://davidgohel.github.io/flextable/reference/add_header_lines.html" class="external-link">add_header_lines()</a></code>:</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ft</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/flextable.html" class="external-link">flextable</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">iris</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">ft</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/compose.html" class="external-link">mk_par</a></span><span class="op">(</span><span class="va">ft</span>, j <span class="op">=</span> <span class="fl">1</span>, part <span class="op">=</span> <span class="st">"header"</span>,</span>
@@ -409,6 +423,54 @@ proportions</li>
 </tbody>
 </table>
 </div>
+<p>Like <code><a href="https://davidgohel.github.io/flextable/reference/as_paragraph.html" class="external-link">as_paragraph()</a></code>, it is vectorised: each element
+gives the paragraph of one row, so a column of markdown can fill a
+column of the table.</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  species <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"setosa"</span>, <span class="st">"versicolor"</span>, <span class="st">"virginica"</span><span class="op">)</span>,</span>
+<span>  note <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>    <span class="st">"*Iris setosa*, the **smallest** petals"</span>,</span>
+<span>    <span class="st">"*Iris versicolor*, petals of 4 to 5 cm"</span>,</span>
+<span>    <span class="st">"*Iris virginica*, the **largest** petals, up to 17 cm^2^"</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">ft</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/flextable.html" class="external-link">flextable</a></span><span class="op">(</span><span class="va">dat</span><span class="op">)</span></span>
+<span><span class="va">ft</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/compose.html" class="external-link">mk_par</a></span><span class="op">(</span><span class="va">ft</span>, j <span class="op">=</span> <span class="st">"note"</span>, value <span class="op">=</span> <span class="fu"><a href="../reference/as_paragraph_md.html">as_paragraph_md</a></span><span class="op">(</span><span class="va">note</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://davidgohel.github.io/flextable/reference/autofit.html" class="external-link">autofit</a></span><span class="op">(</span><span class="va">ft</span><span class="op">)</span></span></code></pre></div>
+<div class="tabwid">
+<style>.cl-d8bad469{}.cl-58d9c9bd{font-family:'Liberation Sans';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-c362961f{font-family:'Liberation Sans';font-size:11pt;font-weight:normal;font-style:italic;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-b2bba020{font-family:'Liberation Sans';font-size:11pt;font-weight:bold;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-95cc4627{font-family:'Liberation Sans';font-size:7.2pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;vertical-align:3.74pt;}.cl-0f1762d3{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.15;background-color:transparent;}.cl-465a46b3{width:0.939in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-4be3612c{width:3.308in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-ff242b0a{width:0.939in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-02d56305{width:3.308in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-e64e8ce0{width:0.939in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-208570a0{width:3.308in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style>
+<table data-quarto-disable-processing="true" class="table cl-d8bad469">
+<thead><tr style="overflow-wrap:break-word;">
+<th class="cl-465a46b3"><p class="cl-0f1762d3"><span class="cl-58d9c9bd">species</span></p></th>
+<th class="cl-4be3612c"><p class="cl-0f1762d3"><span class="cl-58d9c9bd">note</span></p></th>
+</tr></thead>
+<tbody>
+<tr style="overflow-wrap:break-word;">
+<td class="cl-ff242b0a"><p class="cl-0f1762d3"><span class="cl-58d9c9bd">setosa</span></p></td>
+<td class="cl-02d56305"><p class="cl-0f1762d3"><span class="cl-c362961f">Iris setosa</span><span class="cl-58d9c9bd">, the </span><span class="cl-b2bba020">smallest</span><span class="cl-58d9c9bd"> petals</span></p></td>
+</tr>
+<tr style="overflow-wrap:break-word;">
+<td class="cl-ff242b0a"><p class="cl-0f1762d3"><span class="cl-58d9c9bd">versicolor</span></p></td>
+<td class="cl-02d56305"><p class="cl-0f1762d3"><span class="cl-c362961f">Iris versicolor</span><span class="cl-58d9c9bd">, petals of 4 to 5 cm</span></p></td>
+</tr>
+<tr style="overflow-wrap:break-word;">
+<td class="cl-e64e8ce0"><p class="cl-0f1762d3"><span class="cl-58d9c9bd">virginica</span></p></td>
+<td class="cl-208570a0"><p class="cl-0f1762d3"><span class="cl-c362961f">Iris virginica</span><span class="cl-58d9c9bd">, the </span><span class="cl-b2bba020">largest</span><span class="cl-58d9c9bd"> petals, up to 17 cm</span><span class="cl-95cc4627">2</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The table is then written in HTML, Word, PowerPoint, PDF or RTF by
+‘flextable’. Images keep their alternative text
+(<code>![alt text](path)</code>) in HTML, and equations need the package
+‘equatags’.</p>
+<p>Inline code takes the font given by <code>font_family_mono</code>.
+Give it the name of a real font, such as <code>"Liberation Mono"</code>
+or <code>"Courier New"</code>: its default, <code>"mono"</code>, is a
+generic name of R that not every output understands: the PDF output of
+‘flextable’, compiled with XeLaTeX, fails with it.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
