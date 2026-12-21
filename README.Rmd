@@ -38,95 +38,84 @@ provide unified formatting between 'ggplot2' graphics and 'flextable' tables.
 
 'munch' lets you produce this annotated graphic:
 
-```{r echo=FALSE, message=FALSE, fig.height=6, fig.width=7}
+```{r readme-plot, echo=FALSE, message=FALSE, results="hide", fig.height=6, fig.width=7}
 library(ggplot2)
-library(officer)
 library(flextable)
 library(munch)
 library(gdtools)
 
-fset <- font_set_liberation()
-set_flextable_defaults(
-  font.family = "Liberation Sans",
-  font.size = 19
-)
-r_logo <- file.path(R.home("doc"), "html", "logo.jpg")
-set_theme(theme_minimal(base_family = "Liberation Sans", base_size = 11))
-dat <- subset(diamonds, cut %in% c("Premium", "Ideal"))
+font_set_liberation()
+set_flextable_defaults(font.family = "Liberation Sans")
 
-# Title: image + bold + italic
-title_chunks <- as_paragraph(
-  as_image(src = r_logo, width = 0.25, height = 0.2),
-  as_chunk(" "),
-  as_b("Diamond"),
-  as_chunk(" pricing - "),
-  as_i("Premium"),
-  as_chunk(" vs "),
-  as_i("Ideal")
-)
-set_flextable_defaults(
-  font.size = 11
-)
-# Subtitle: colorize + highlight
-subtitle_chunks <- as_paragraph(
-  colorize("Premium", color = "#C36A1C"),
-  as_chunk(" (n = "),
-  as_highlight(as.character(sum(dat$cut == "Premium")), color = "#FDDBC7"),
-  as_chunk(") and "),
-  colorize("Ideal", color = "#1F78B4"),
-  as_chunk(" (n = "),
-  as_highlight(as.character(sum(dat$cut == "Ideal")), color = "#D1E5F0"),
-  as_chunk(")")
-)
-set_flextable_defaults(
-  font.size = 9
-)
-# Caption: superscript + subscript + strikethrough
-caption_chunks <- as_paragraph(
-  as_chunk("R"),
-  as_sup("2"),
-  as_chunk(" = 0.85 · "),
-  as_i("no effect"),
-  as_chunk(" · "),
-  colorize("H", "#E31A1C"),
-  colorize(as_sub("0"), "#E31A1C"),
-  colorize(as_chunk(" rejected"), "#E31A1C"),
-  "\n",
-  as_i("Lorem ipsum dolor sit amet, ut platea nullam odio dui in. Placerat gravida. Pretium phasellus non, dolor suscipit at aliquet, mollis venenatis per. Mus leo ante ligula. Mattis neque etiam sagittis risus facilisis vel ut, non quis eu. Iaculis, mauris porta orci et natoque nisl habitant ac eget.")
-)
+munch_logo <- "man/figures/logo.png"
+dat <- na.omit(penguins[, c("species", "bill_len", "flipper_len")])
+colours <- c(Adelie = "#E07B00", Chinstrap = "#8E44AD", Gentoo = "#127A7A")
+n <- table(dat$species)
+r2 <- summary(lm(bill_len ~ flipper_len, data = dat))$r.squared
 
-set_flextable_defaults(
-  font.size = 10
-)
-# Axis labels: bold + color via fp_text_lite
-ylab_chunks <- as_paragraph(
-  as_chunk("Price", props = fp_text_lite(bold = TRUE, color = "#2C3E50")),
-  as_chunk(" (USD)")
-)
-xlab_chunks <- as_paragraph(
-  as_chunk("Carat", props = fp_text_lite(bold = TRUE, color = "#2C3E50")),
-  as_chunk(" weight")
-)
+# subtitle: the legend, as coloured text with the counts shaded
+species_chunk <- function(sp) {
+  list(
+    colorize(as_b(sp), color = colours[[sp]]),
+    as_chunk(" (n = "),
+    as_highlight(as.character(n[[sp]]), color = paste0(colours[[sp]], "33")),
+    as_chunk(")")
+  )
+}
+subtitle_chunks <- do.call(as_paragraph, c(
+  species_chunk("Adelie"), list(as_chunk(", ")),
+  species_chunk("Chinstrap"), list(as_chunk(" and ")),
+  species_chunk("Gentoo")
+))
 
-ggplot(dat, aes(carat, price, color = cut)) +
-  geom_point(alpha = .1, show.legend = FALSE) +
-  scale_color_manual(values = c(Premium = "#C36A1C", Ideal = "#1F78B4")) +
+caption <- sprintf(paste(
+  "*Data*: `penguins`, from R 4.5, measured at Palmer Station, Antarctica",
+  "(Gorman, Williams and Fraser, 2014). Each point is one penguin.",
+  "Chinstrap and Gentoo penguins have bills of about the same length, but the",
+  "flippers of Gentoo penguins are about 20 mm longer.  \n",
+  "Made with ![](%s) **munch**."), munch_logo)
+
+ggplot(dat, aes(flipper_len, bill_len, colour = species)) +
+  geom_point(size = 2, alpha = .7, show.legend = FALSE) +
+  geom_smooth(aes(group = 1), method = "lm", formula = y ~ x,
+    se = FALSE, colour = "grey40", linewidth = .6) +
+  geom_label_md(
+    data = data.frame(x = 207.5, y = 32.5,
+      label = sprintf(paste(
+        "**Gentoo** penguins have the *longest* flippers.",
+        "Across the three species, the bill grows with the",
+        "flippers: R^2^ = %.2f."), r2)),
+    aes(x, y, label = label), inherit.aes = FALSE,
+    hjust = 0, vjust = 0, width = 2.4, size = 3.4, fill = "white"
+  ) +
+  scale_colour_manual(values = colours) +
+  labs(
+    title = "Longer **flippers**, longer **bills**",
+    x = "Flipper length *(mm)*",
+    y = "Bill length *(mm)*",
+    caption = caption
+  ) +
+  theme_minimal(base_family = "Liberation Sans", base_size = 11) +
   theme(
-    plot.background = element_rect(fill = "#EFEFEF", colour = "transparent"),
-    panel.background = element_rect(fill = "#EFEFEF", colour = "transparent"),
-    plot.title = element_chunks(title_chunks, hjust = .5),
-    plot.subtitle = element_chunks(subtitle_chunks, hjust = .5),
-    plot.caption = element_chunks(caption_chunks, lineheight = 1.5, hjust = 0),
+    plot.background = element_rect(fill = "#F5F5F2", colour = NA),
+    panel.grid.minor = element_blank(),
+    plot.title = element_md(size = 18),
+    plot.subtitle = element_chunks(subtitle_chunks),
+    axis.title.x = element_md(hjust = 1),
+    axis.title.y = element_md(hjust = 1),
+    plot.caption = element_md(hjust = 0, lineheight = 1.3, colour = "grey25",
+      code_font_family = "Liberation Mono"),
     plot.caption.position = "plot",
-    axis.title.x = element_chunks(xlab_chunks, hjust = 1),
-    axis.title.y = element_chunks(ylab_chunks, hjust = 1)
+    plot.title.position = "plot"
   )
 ```
 
-The title, subtitle, caption and axis labels above are all built with
-`element_chunks()` and 'flextable' paragraph objects, bold, italic,
-colors, highlights, superscripts, subscripts, strikethrough and an
-embedded image.
+The title, the axis titles and the caption are markdown, written with
+`element_md()`: bold, italic, inline code, a long text that wraps and an
+image. The subtitle replaces the legend: it is built with `element_chunks()`
+and 'flextable' paragraphs, with coloured names and shaded counts. The label
+in the panel is a `geom_label_md()`, wrapped to a given width, with a
+superscript.
 
 | Function | Purpose | Input |
 |----------|---------|-------|
@@ -305,17 +294,19 @@ grid.draw(gr)
 
 ## Comparisons
 
-### 'gridtext'
+### 'gridtext' and 'ggtext'
 
 ['gridtext'](https://wilkelab.org/gridtext/) by Claus O. Wilke (used by
-['ggtext'](https://wilkelab.org/ggtext/)) renders formatted text via a subset
-of HTML/CSS. 'munch' takes a different approach: it uses markdown or 'flextable'
-chunks as input and relies on 'systemfonts' for text measurement.
+['ggtext'](https://wilkelab.org/ggtext/)) renders formatted text from markdown
+and a subset of HTML/CSS. 'munch' takes a different approach: it uses markdown
+or 'flextable' chunks as input and relies on 'systemfonts' for text
+measurement.
 
 | | munch | gridtext |
 |---|---|---|
-| Input format | Markdown, flextable chunks | HTML / CSS subset |
-| Superscript / subscript | Yes (`as_sup()`, `as_sub()`) | Yes (`<sup>`, `<sub>`) |
+| Input format | Markdown, flextable chunks | Markdown, HTML / CSS subset |
+| Superscript / subscript | Yes (`x^2^`, `H~2~O`, `as_sup()`, `as_sub()`) | Yes (`<sup>`, `<sub>`) |
+| Equations | Yes (`$...$`, with 'equatags') | No |
 | Custom colors / highlight | Yes (via `colorize()`, `as_highlight()`) | Yes (via inline CSS) |
 | Inline images | Yes | Yes |
 | Text wrapping | Yes | Yes (`textbox_grob()`) |
@@ -323,17 +314,18 @@ chunks as input and relies on 'systemfonts' for text measurement.
 | Supported devices | 'ragg', 'svglite', 'ggiraph', 'portable' | Most R graphic devices |
 | Compiled code | No (pure R) | Yes (C++ via 'Rcpp') |
 
-### with 'marquee'
+### 'marquee'
 
 ['marquee'](https://marquee.r-lib.org/) by Thomas Lin Pedersen offers more
 markdown features (headings, lists, code blocks, custom spans). 'munch' focuses
 first on integration with 'flextable' chunks and advanced
 formatting not available in markdown.
 
-- 'munch' works with 'ragg', 'svglite', 'ggiraph' and 'portable', and possibly `pdf()`
-with some care (see `vignette("font-recipes")`).
-- 'marquee' works on a wide range of R devices but not yet with 'svglite' or 'ggiraph'.
 - With markdown, 'munch' only handles inline formatting (paragraphs are
 separated by an empty line), while 'marquee' also handles blocks such as
 headings, lists and code blocks.
-
+- 'marquee' works on most R graphic devices. 'munch' works with 'ragg',
+'svglite', 'ggiraph' and 'portable', and possibly `pdf()` with some care (see
+`vignette("font-recipes")`).
+- 'munch' shares its paragraphs with 'flextable', so the same text can be
+written in a table and in a plot, and it draws equations.
