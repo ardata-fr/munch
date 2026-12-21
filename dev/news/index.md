@@ -13,6 +13,24 @@
 - `portable_pdf()`, the PDF device of the package ‘portable’, built on
   ‘systemfonts’, is recognised as compatible: it draws the text with the
   widths measured by ‘munch’.
+- The arguments of
+  [`md_grob()`](https://ardata-fr.github.io/munch/dev/reference/md_grob.md),
+  [`chunks_grob()`](https://ardata-fr.github.io/munch/dev/reference/chunks_grob.md),
+  [`default_text_props()`](https://ardata-fr.github.io/munch/dev/reference/default_text_props.md),
+  [`geom_text_md()`](https://ardata-fr.github.io/munch/dev/reference/geom_text_md.md)
+  and
+  [`geom_label_md()`](https://ardata-fr.github.io/munch/dev/reference/geom_label_md.md)
+  are checked: a wrong value gives a message that names the argument,
+  what was expected and what was received, where it gave an error of R
+  such as “non-numeric argument to binary operator” or was silently
+  accepted (a negative `width`, a vector of texts in
+  [`md_grob()`](https://ardata-fr.github.io/munch/dev/reference/md_grob.md),
+  an `img_baseline_ratio` above 1).
+  [`geom_label_md()`](https://ardata-fr.github.io/munch/dev/reference/geom_label_md.md)
+  refuses `width = "auto"`, which only
+  [`geom_text_md()`](https://ardata-fr.github.io/munch/dev/reference/geom_text_md.md)
+  supports. The warnings about images say that the image is left out,
+  and where a relative path is read from.
 - The vignettes were revised: the markdown syntax is described in full
   (strikethrough, links, images, equations),
   [`munch_annotation()`](https://ardata-fr.github.io/munch/dev/reference/munch_annotation.md)

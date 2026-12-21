@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">munch</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.0.5.004</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.0.5.005</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -49,6 +49,7 @@
 <code><a href="https://rdrr.io/r/grDevices/cairo.html" class="external-link">cairo_pdf()</a></code> now gives the same warning as the other devices that do not find fonts with ‘systemfonts’: Cairo rounds the advance of each glyph to a whole point, so that a text can be drawn narrower or wider than measured (a line of “i” in Arial 11 pt, 18% narrower). The recommended devices are ‘ragg’, ‘svglite’ and ‘ggiraph’.</li>
 <li>
 <code>portable_pdf()</code>, the PDF device of the package ‘portable’, built on ‘systemfonts’, is recognised as compatible: it draws the text with the widths measured by ‘munch’.</li>
+<li>The arguments of <code><a href="../reference/md_grob.html">md_grob()</a></code>, <code><a href="../reference/chunks_grob.html">chunks_grob()</a></code>, <code><a href="../reference/default_text_props.html">default_text_props()</a></code>, <code><a href="../reference/geom_text_md.html">geom_text_md()</a></code> and <code><a href="../reference/geom_label_md.html">geom_label_md()</a></code> are checked: a wrong value gives a message that names the argument, what was expected and what was received, where it gave an error of R such as “non-numeric argument to binary operator” or was silently accepted (a negative <code>width</code>, a vector of texts in <code><a href="../reference/md_grob.html">md_grob()</a></code>, an <code>img_baseline_ratio</code> above 1). <code><a href="../reference/geom_label_md.html">geom_label_md()</a></code> refuses <code>width = "auto"</code>, which only <code><a href="../reference/geom_text_md.html">geom_text_md()</a></code> supports. The warnings about images say that the image is left out, and where a relative path is read from.</li>
 <li>The vignettes were revised: the markdown syntax is described in full (strikethrough, links, images, equations), <code><a href="../reference/munch_annotation.html">munch_annotation()</a></code> and the use of a column of markdown in ‘flextable’ are shown, and <code><a href="../articles/font-recipes.html">vignette("font-recipes")</a></code> starts with the rule to follow.</li>
 </ul></div>
 <div class="section level3">
