@@ -2,32 +2,35 @@
 
 ## Changes
 
-- `cairo_pdf()` now gives the same warning as the other devices that do not
-find fonts with 'systemfonts': Cairo rounds the advance of each glyph to a
-whole point, so that a text can be drawn narrower or wider than measured (a
-line of "i" in Arial 11 pt, 18% narrower). The recommended devices are
-'ragg', 'svglite' and 'ggiraph'.
-- `portable_pdf()`, the PDF device of the package 'portable', built on
-'systemfonts', is recognised as compatible: it draws the text with the widths
-measured by 'munch'.
-- The arguments of `md_grob()`, `chunks_grob()`, `default_text_props()`,
-`geom_text_md()` and `geom_label_md()` are checked: a wrong value gives a
-message that names the argument, what was expected and what was received,
-where it gave an error of R such as "non-numeric argument to binary operator"
-or was silently accepted (a negative `width`, a vector of texts in
-`md_grob()`, an `img_baseline_ratio` above 1). `geom_label_md()` refuses
-`width = "auto"`, which only `geom_text_md()` supports. The warnings about
-images say that the image is left out, and where a relative path is read from.
+- `portable_pdf()`, the PDF device of the package 'portable' (on GitHub,
+not yet on CRAN), no longer gives the device warning: built on
+'systemfonts', it draws the text with the widths measured by 'munch'. It is
+the recommended way to write a PDF file.
+- `cairo_pdf()` now gives the device warning, as `pdf()` and `png()` do:
+Cairo rounds the width of each glyph to a whole point, so that a text can be
+drawn narrower or wider than measured (a line of "i" in Arial 11 pt, 18%
+narrower). Use 'ragg', 'svglite' or 'ggiraph', or `portable_pdf()` for a PDF.
+- Wrong arguments give clear messages. `md_grob()`, `chunks_grob()`,
+`default_text_props()`, `geom_text_md()` and `geom_label_md()` check their
+arguments, and the message names the argument, what was expected and what
+was received. Before, a wrong value gave an error of R such as "non-numeric
+argument to binary operator", or was accepted without a word (a negative
+`width`, a vector of texts in `md_grob()`, an `img_baseline_ratio` above 1).
+- The warnings about images say that the image is left out, and where a
+relative path is read from.
 - The vignettes were revised: the markdown syntax is described in full
 (strikethrough, links, images, equations), `munch_annotation()` and the use
-of a column of markdown in 'flextable' are shown, and `vignette("font-recipes")`
-starts with the rule to follow.
+of a column of markdown in 'flextable' are shown, and
+`vignette("font-recipes")` starts with the rule to follow.
 
 ## Bug fixes
 
 - `as_paragraph_md()`: an image was written as "character(0)" in the
 HTML output of 'flextable'. The image now has the alternative text of its
 markdown (`![alt](path)`), as images made by `flextable::as_image()`.
+- `geom_label_md()` documented `width = "auto"`, which only
+`geom_text_md()` supports, and failed with an error of R when it was given.
+It now refuses it with a clear message, and documents its own `width`.
 
 # munch 0.0.4
 
