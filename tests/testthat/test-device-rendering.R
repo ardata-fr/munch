@@ -44,6 +44,11 @@ test_that("cairo_pdf() warns, as other devices than ragg, svglite and ggiraph", 
   })
 })
 
+test_that("portable_pdf() is accepted", {
+  withr::local_options(rlib_warning_verbosity = "verbose")
+  expect_no_warning(munch:::check_device_compatibility("portable_pdf"))
+})
+
 # --- makeContent.mdGrob ---
 
 test_that("makeContent.mdGrob renders text", {

@@ -16,8 +16,9 @@ knitr::opts_chunk$set(
 
 ## The rule
 
-Draw the plot with a device of 'ragg', 'svglite' or 'ggiraph', and choose
-its fonts with a `font_set_*()` function of 'gdtools'. Labels are then drawn
+Draw the plot with a device of 'ragg', 'svglite' or 'ggiraph', or with
+`portable_pdf()` for a PDF file (see below), and choose its fonts with a
+`font_set_*()` function of 'gdtools'. Labels are then drawn
 exactly where 'munch' placed them.
 
 The simplest choice is `font_set_liberation()`. It registers Liberation Sans,
@@ -61,8 +62,8 @@ that displays it needs them too. 'ggiraph' adds them to the page from the
 before the plot is drawn. It measures them with 'gdtools', from the font file
 that 'systemfonts' finds, kerning included. The device then draws the text.
 
-The devices of 'ragg', 'svglite' and 'ggiraph' find the same font file, through
-'systemfonts', and draw the text with the widths measured. Other devices may
+These devices find the same font file, through 'systemfonts', and draw the
+text with the widths measured. Other devices may
 find another font, or draw the same font with other widths; the labels are
 then shifted, overlap or are clipped.
 
@@ -76,9 +77,26 @@ another font, or draw it with other widths than measured: labels can then be
 shifted. 'munch' warns once when it draws on one of them.
 
 For images, `ragg::agg_png()` and `ragg::agg_jpeg()` replace `png()` and
-`jpeg()`. For a vector file, `svglite::svglite()` writes an SVG.
+`jpeg()`. For an SVG file, use `svglite::svglite()`.
 
-### When a PDF is required: `pdf()` and 'extrafont'
+### PDF files
+
+The package [portable](https://github.com/r-lib/portable) provides
+`portable_pdf()`, a PDF device built on 'systemfonts', as 'ragg' and
+'svglite' are. It finds the fonts registered by 'gdtools', draws the text with
+the widths measured, and embeds the fonts in the file. It is still in
+development, and is installed from GitHub:
+
+```r
+pak::pak("r-lib/portable")
+
+library(portable)
+portable_pdf("plot.pdf", width = 7, height = 5)
+print(p)
+dev.off()
+```
+
+### Without 'portable': `pdf()` and 'extrafont'
 
 `pdf()` ignores 'systemfonts' entirely. The 'extrafont' package imports
 TrueType fonts into `pdf()`, so that it draws the fonts that 'munch' measured.

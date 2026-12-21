@@ -25,12 +25,12 @@ and custom colors not available in markdown).
 
 
 Only graphics devices that support 'systemfonts' are compatible:
-'ragg', 'svglite', or 'ggiraph'. Other devices (\code{\link[=pdf]{pdf()}},
-\code{\link[=cairo_pdf]{cairo_pdf()}}, \code{\link[=png]{png()}}, \code{\link[=jpeg]{jpeg()}}) may find other fonts, or draw them with
-other widths than measured, so that labels can be shifted; \code{\link[=pdf]{pdf()}} can
-still be used if the fonts are made available to it (e.g. via
-'extrafont'). See \code{vignette("font-recipes")}
-for details.
+'ragg', 'svglite' and 'ggiraph', and \code{portable_pdf()} of the package
+'portable' for PDF files. Other devices, such as \code{\link[=pdf]{pdf()}}, \code{\link[=cairo_pdf]{cairo_pdf()}},
+\code{\link[=png]{png()}} or \code{\link[=jpeg]{jpeg()}}, may use another font, or draw it with widths other
+than those measured, so that labels can be shifted; 'munch' warns once
+when it draws on one of them. See \code{vignette("font-recipes")} to choose
+the fonts, and for a way to use \code{\link[=pdf]{pdf()}}.
 
 Equations, written \verb{$...$} and \verb{$$...$$} in markdown (as in Pandoc) or
 created with \code{flextable::as_equation()}, are drawn with the package

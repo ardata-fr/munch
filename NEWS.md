@@ -7,6 +7,9 @@ find fonts with 'systemfonts': Cairo rounds the advance of each glyph to a
 whole point, so that a text can be drawn narrower or wider than measured (a
 line of "i" in Arial 11 pt, 18% narrower). The recommended devices are
 'ragg', 'svglite' and 'ggiraph'.
+- `portable_pdf()`, the PDF device of the package 'portable', built on
+'systemfonts', is recognised as compatible: it draws the text with the widths
+measured by 'munch'.
 - The vignettes were revised: the markdown syntax is described in full
 (strikethrough, links, images, equations), `munch_annotation()` and the use
 of a column of markdown in 'flextable' are shown, and `vignette("font-recipes")`

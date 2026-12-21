@@ -17,12 +17,12 @@
 #' @section Limitations:
 #'
 #' Only graphics devices that support 'systemfonts' are compatible:
-#' 'ragg', 'svglite', or 'ggiraph'. Other devices ([pdf()],
-#' [cairo_pdf()], [png()], [jpeg()]) may find other fonts, or draw them with
-#' other widths than measured, so that labels can be shifted; [pdf()] can
-#' still be used if the fonts are made available to it (e.g. via
-#' 'extrafont'). See `vignette("font-recipes")`
-#' for details.
+#' 'ragg', 'svglite' and 'ggiraph', and `portable_pdf()` of the package
+#' 'portable' for PDF files. Other devices, such as [pdf()], [cairo_pdf()],
+#' [png()] or [jpeg()], may use another font, or draw it with widths other
+#' than those measured, so that labels can be shifted; 'munch' warns once
+#' when it draws on one of them. See `vignette("font-recipes")` to choose
+#' the fonts, and for a way to use [pdf()].
 #'
 #' Equations, written `$...$` and `$$...$$` in markdown (as in Pandoc) or
 #' created with `flextable::as_equation()`, are drawn with the package
@@ -75,16 +75,15 @@ NULL
 #' Check if the current graphics device is compatible with munch
 #'
 #' Warns if the current device is not known to support
-#' systemfonts (ragg, svglite, ggiraph).
+#' systemfonts (ragg, svglite, ggiraph, portable).
 #'
+#' @param dev_name Name of the device, the current one by default.
 #' @return NULL invisibly.
 #' @noRd
-check_device_compatibility <- function() {
+check_device_compatibility <- function(dev_name = names(grDevices::dev.cur())) {
   if (isTRUE(getOption("munch.skip_device_check"))) {
     return(invisible(NULL))
   }
-
-  dev_name <- names(grDevices::dev.cur())
 
   # Patterns for compatible device names (using startsWith for flexibility)
   compatible_patterns <- c(
@@ -98,6 +97,8 @@ check_device_compatibility <- function() {
     "devSVG",
     # ggiraph
     "dsvg_device",
+    # portable, a PDF device built on systemfonts and textshaping
+    "portable_pdf",
     # null device (for testing)
     "null device"
   )
