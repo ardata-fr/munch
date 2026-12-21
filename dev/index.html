@@ -72,8 +72,8 @@
 </blockquote>
 <p>‘munch’ started as internal code in ‘flextable’ for rendering rich text with ‘grid’. It was extracted into its own package to also serve ‘ggiraph’ and to provide unified formatting between ‘ggplot2’ graphics and ‘flextable’ tables.</p>
 <p>‘munch’ lets you produce this annotated graphic:</p>
-<p><img src="reference/figures/README-unnamed-chunk-2-1.png" alt="" width="672px"></p>
-<p>The title, subtitle, caption and axis labels above are all built with <code><a href="reference/element_chunks.html">element_chunks()</a></code> and ‘flextable’ paragraph objects, bold, italic, colors, highlights, superscripts, subscripts, strikethrough and an embedded image.</p>
+<p><img src="reference/figures/README-readme-plot-1.png" alt="" width="672px"></p>
+<p>The title, the axis titles and the caption are markdown, written with <code><a href="reference/element_md.html">element_md()</a></code>: bold, italic, inline code, a long text that wraps and an image. The subtitle replaces the legend: it is built with <code><a href="reference/element_chunks.html">element_chunks()</a></code> and ‘flextable’ paragraphs, with coloured names and shaded counts. The label in the panel is a <code><a href="reference/geom_label_md.html">geom_label_md()</a></code>, wrapped to a given width, with a superscript.</p>
 <table class="table">
 <colgroup>
 <col width="33%">
@@ -302,9 +302,9 @@
 <h2 id="comparisons">Comparisons<a class="anchor" aria-label="anchor" href="#comparisons"></a>
 </h2>
 <div class="section level3">
-<h3 id="gridtext">‘gridtext’<a class="anchor" aria-label="anchor" href="#gridtext"></a>
+<h3 id="gridtext-and-ggtext">‘gridtext’ and ‘ggtext’<a class="anchor" aria-label="anchor" href="#gridtext-and-ggtext"></a>
 </h3>
-<p><a href="https://wilkelab.org/gridtext/" class="external-link">‘gridtext’</a> by Claus O. Wilke (used by <a href="https://wilkelab.org/ggtext/" class="external-link">‘ggtext’</a>) renders formatted text via a subset of HTML/CSS. ‘munch’ takes a different approach: it uses markdown or ‘flextable’ chunks as input and relies on ‘systemfonts’ for text measurement.</p>
+<p><a href="https://wilkelab.org/gridtext/" class="external-link">‘gridtext’</a> by Claus O. Wilke (used by <a href="https://wilkelab.org/ggtext/" class="external-link">‘ggtext’</a>) renders formatted text from markdown and a subset of HTML/CSS. ‘munch’ takes a different approach: it uses markdown or ‘flextable’ chunks as input and relies on ‘systemfonts’ for text measurement.</p>
 <table class="table">
 <colgroup>
 <col width="33%">
@@ -320,12 +320,17 @@
 <tr>
 <td>Input format</td>
 <td>Markdown, flextable chunks</td>
-<td>HTML / CSS subset</td>
+<td>Markdown, HTML / CSS subset</td>
 </tr>
 <tr>
 <td>Superscript / subscript</td>
-<td>Yes (<code><a href="https://davidgohel.github.io/flextable/reference/as_sup.html" class="external-link">as_sup()</a></code>, <code><a href="https://davidgohel.github.io/flextable/reference/as_sub.html" class="external-link">as_sub()</a></code>)</td>
+<td>Yes (<code>x^2^</code>, <code>H~2~O</code>, <code><a href="https://davidgohel.github.io/flextable/reference/as_sup.html" class="external-link">as_sup()</a></code>, <code><a href="https://davidgohel.github.io/flextable/reference/as_sub.html" class="external-link">as_sub()</a></code>)</td>
 <td>Yes (<code>&lt;sup&gt;</code>, <code>&lt;sub&gt;</code>)</td>
+</tr>
+<tr>
+<td>Equations</td>
+<td>Yes (<code>$...$</code>, with ‘equatags’)</td>
+<td>No</td>
 </tr>
 <tr>
 <td>Custom colors / highlight</td>
@@ -361,13 +366,13 @@
 </table>
 </div>
 <div class="section level3">
-<h3 id="with-marquee">with ‘marquee’<a class="anchor" aria-label="anchor" href="#with-marquee"></a>
+<h3 id="marquee">‘marquee’<a class="anchor" aria-label="anchor" href="#marquee"></a>
 </h3>
 <p><a href="https://marquee.r-lib.org/" class="external-link">‘marquee’</a> by Thomas Lin Pedersen offers more markdown features (headings, lists, code blocks, custom spans). ‘munch’ focuses first on integration with ‘flextable’ chunks and advanced formatting not available in markdown.</p>
 <ul>
-<li>‘munch’ works with ‘ragg’, ‘svglite’, ‘ggiraph’ and ‘portable’, and possibly <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code> with some care (see <code><a href="articles/font-recipes.html">vignette("font-recipes")</a></code>).</li>
-<li>‘marquee’ works on a wide range of R devices but not yet with ‘svglite’ or ‘ggiraph’.</li>
 <li>With markdown, ‘munch’ only handles inline formatting (paragraphs are separated by an empty line), while ‘marquee’ also handles blocks such as headings, lists and code blocks.</li>
+<li>‘marquee’ works on most R graphic devices. ‘munch’ works with ‘ragg’, ‘svglite’, ‘ggiraph’ and ‘portable’, and possibly <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code> with some care (see <code><a href="articles/font-recipes.html">vignette("font-recipes")</a></code>).</li>
+<li>‘munch’ shares its paragraphs with ‘flextable’, so the same text can be written in a table and in a plot, and it draws equations.</li>
 </ul>
 </div>
 </div>
