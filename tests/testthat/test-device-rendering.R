@@ -798,7 +798,7 @@ test_that("element_chunks() refuses sets of labels", {
   el <- element_chunks(flextable::as_paragraph("a"))
   expect_error(
     ggplot2::element_grob(el, label = c("1", "2"), x = grid::unit(1:2, "native")),
-    "can not label axis ticks"
+    "cannot label axis ticks"
   )
 })
 

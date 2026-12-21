@@ -7,7 +7,7 @@
       ! `caption` must be one of:
       * a character string
       * an `element_chunks()` or `element_md()` object
-      * a `as_paragraph()` / chunk object from 'flextable'
+      * an `as_paragraph()` / chunk object from 'flextable'
       * NULL
 
 # munch_annotation rejects invalid title type
@@ -19,6 +19,6 @@
       ! `title` must be one of:
       * a character string
       * an `element_chunks()` or `element_md()` object
-      * a `as_paragraph()` / chunk object from 'flextable'
+      * an `as_paragraph()` / chunk object from 'flextable'
       * NULL
 

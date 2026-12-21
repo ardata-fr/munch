@@ -346,11 +346,11 @@ test_that("element_chunks stores chunks", {
 test_that("element_chunks rejects invalid input", {
   expect_error(
     element_chunks("not a chunk"),
-    "must be a paragraph or chunk"
+    "Incorrect input for `chunks`"
   )
   expect_error(
     element_chunks(123),
-    "must be a paragraph or chunk"
+    "Incorrect input for `chunks`"
   )
 })
 

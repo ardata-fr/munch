@@ -609,12 +609,13 @@ title_set_wrap_width <- function(x) {
 }
 
 #' @noRd
-check_title_width <- function(width) {
+check_title_width <- function(width, call = parent.frame()) {
   if (is_unset_value(width)) {
     return(invisible(NULL))
   }
   if (!is.numeric(width) || length(width) != 1L || is.na(width) || width <= 0) {
-    cli::cli_abort("{.arg width} must be a positive number, in inches.")
+    abort_input("width", "a positive number of inches, or {.code NA} for none", width,
+      call = call)
   }
   invisible(NULL)
 }
@@ -740,8 +741,10 @@ element_chunks <- S7::new_class(
       width <- NA_real_
     }
     if (!inherits(chunks, c("paragraph", "chunk"))) {
-      cli::cli_abort(
-        "{.arg chunks} must be a paragraph or chunk object from 'flextable'"
+      abort_input(
+        "chunks", "a paragraph made by {.fn flextable::as_paragraph}", chunks,
+        hint = c("i" = "For markdown text, use {.fn element_md}."),
+        call = environment()
       )
     }
     # family, face and colour are not arguments: the format comes from the
@@ -791,7 +794,7 @@ element_grob.element_chunks <- function(
   }
   if (is_label_set(label, x, y, margin_x, margin_y)) {
     cli::cli_abort(c(
-      "{.fn element_chunks} draws one fixed text and can not label axis ticks,
+      "{.fn element_chunks} draws one fixed text and cannot label axis ticks,
       colour bars or polar axes.",
       "i" = "Use {.fn element_md} for these labels."
     ))

@@ -21,15 +21,16 @@ has_magick <- function() {
 get_image_info <- function(path) {
   if (is.na(path) || !file.exists(path)) {
     cli::cli_warn(c(
-      "Image file not found.",
-      "x" = "Cannot find file {.path {path}}."
+      "Image file not found, the image is left out.",
+      "x" = "Cannot find file {.path {path}}.",
+      "i" = "A relative path is read from the working directory, {.path {getwd()}}."
     ))
     return(NULL)
   }
 
   if (!has_magick()) {
     cli::cli_warn(c(
-      "Package 'magick' is required for images in markdown.",
+      "The package {.pkg magick} is required for images, the image is left out.",
       "i" = "Install it with {.code install.packages(\"magick\")}."
     ))
     return(NULL)
@@ -46,10 +47,10 @@ get_image_info <- function(path) {
       }
     },
     error = function(e) {
+      reason <- conditionMessage(e)
       cli::cli_warn(c(
-        "Failed to read image.",
-        "x" = "Could not read {.path {path}}.",
-        "i" = conditionMessage(e)
+        "Cannot read an image, the image is left out.",
+        "x" = "{.path {path}} could not be read: {reason}"
       ))
       NULL
     }
@@ -78,10 +79,10 @@ read_image_raster <- function(path, width = NULL, height = NULL) {
   tryCatch(
     flextable::image_raster(path, width = width, height = height),
     error = function(e) {
+      reason <- conditionMessage(e)
       cli::cli_warn(c(
-        "Failed to read image.",
-        "x" = "Could not read {.path {path}}.",
-        "i" = conditionMessage(e)
+        "Cannot read an image, the image is left out.",
+        "x" = "{.path {path}} could not be read: {reason}"
       ))
       NULL
     }

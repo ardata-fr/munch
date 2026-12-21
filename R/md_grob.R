@@ -31,14 +31,27 @@ md_grob <- function(
   text_props = NULL,
   name = NULL
 ) {
+  if (!is.atomic(md_text) || length(md_text) > 1L) {
+    abort_input(
+      "md_text", "a single string of markdown", md_text,
+      hint = c("i" = "Call {.fn md_grob} once for each text."),
+      call = environment()
+    )
+  }
+  check_position(x, "x")
+  check_position(y, "y")
+  check_just(hjust, "hjust")
+  check_just(vjust, "vjust")
+  check_wrap_width(width, na = FALSE)
+  check_number(line_spacing, "line_spacing", positive = TRUE)
   # Get text properties
   if (is.null(text_props)) {
     text_props <- default_text_props(line_spacing = line_spacing)
   } else if (!inherits(text_props, "text_props")) {
-    cli::cli_abort(c(
-      "{.arg text_props} must be created with {.fn default_text_props}.",
-      "x" = "Got {.cls {class(text_props)}} instead."
-    ))
+    abort_input(
+      "text_props", "an object made by {.fn default_text_props}", text_props,
+      call = environment()
+    )
   }
 
   # Use line_spacing from text_props if not explicitly provided
@@ -660,6 +673,20 @@ chunks_grob <- function(
   img_baseline_ratio = 0.15,
   name = NULL
 ) {
+  if (!inherits(chunks, c("paragraph", "chunk", "data.frame"))) {
+    abort_input(
+      "chunks", "a paragraph made by {.fn flextable::as_paragraph}", chunks,
+      hint = c("i" = "For markdown text, use {.fn md_grob}."),
+      call = environment()
+    )
+  }
+  check_position(x, "x")
+  check_position(y, "y")
+  check_just(hjust, "hjust")
+  check_just(vjust, "vjust")
+  check_wrap_width(width, na = FALSE)
+  check_number(line_spacing, "line_spacing", positive = TRUE)
+  check_number(img_baseline_ratio, "img_baseline_ratio", min = 0, max = 1)
   # Handle paragraph class from flextable (list of chunk data.frames)
   if (inherits(chunks, "paragraph")) {
     chunks <- chunks[[1]]

@@ -288,7 +288,7 @@ test_that("read_image_raster warns on an unreadable file", {
   bad <- withr::local_tempfile(fileext = ".png")
   writeLines("not an image", bad)
 
-  expect_warning(result <- munch:::read_image_raster(bad), "Failed to read")
+  expect_warning(result <- munch:::read_image_raster(bad), "Cannot read an image")
   expect_null(result)
 })
 

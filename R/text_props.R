@@ -66,6 +66,14 @@ default_text_props <- function(
   bold = NULL,
   italic = NULL
 ) {
+  check_number(font_size, "font_size", positive = TRUE, null = TRUE,
+    expected = "a positive number of points")
+  check_string(font_family, "font_family")
+  check_colour(font_color, "font_color")
+  check_string(code_font_family, "code_font_family")
+  check_number(line_spacing, "line_spacing", positive = TRUE, null = TRUE)
+  check_number(img_baseline_ratio, "img_baseline_ratio", min = 0, max = 1,
+    null = TRUE)
   # Get flextable defaults as base
   ft_defaults <- flextable::get_flextable_defaults()
 

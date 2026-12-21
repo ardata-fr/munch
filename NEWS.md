@@ -10,6 +10,14 @@ line of "i" in Arial 11 pt, 18% narrower). The recommended devices are
 - `portable_pdf()`, the PDF device of the package 'portable', built on
 'systemfonts', is recognised as compatible: it draws the text with the widths
 measured by 'munch'.
+- The arguments of `md_grob()`, `chunks_grob()`, `default_text_props()`,
+`geom_text_md()` and `geom_label_md()` are checked: a wrong value gives a
+message that names the argument, what was expected and what was received,
+where it gave an error of R such as "non-numeric argument to binary operator"
+or was silently accepted (a negative `width`, a vector of texts in
+`md_grob()`, an `img_baseline_ratio` above 1). `geom_label_md()` refuses
+`width = "auto"`, which only `geom_text_md()` supports. The warnings about
+images say that the image is left out, and where a relative path is read from.
 - The vignettes were revised: the markdown syntax is described in full
 (strikethrough, links, images, equations), `munch_annotation()` and the use
 of a column of markdown in 'flextable' are shown, and `vignette("font-recipes")`

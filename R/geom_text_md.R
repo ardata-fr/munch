@@ -281,6 +281,7 @@ geom_text_md <- function(
   show.legend = NA,
   inherit.aes = TRUE
 ) {
+  check_wrap_width(width, auto = TRUE)
   ggplot2::layer(
     data = data,
     mapping = mapping,
@@ -489,6 +490,8 @@ makeContent.MdTextAutoWrapGrob <- function(x) {
 #' rectangle, similar to [ggplot2::geom_label()]. Supports basic markdown
 #' formatting (bold, italic, code, strikethrough, links, images, equations).
 #' @inheritParams geom_text_md
+#' @param width Maximum width for text wrapping in inches. `NA` (default)
+#'   means no wrapping.
 #' @param label.padding Amount of padding around label (defaults to 0.25 lines).
 #' @param label.r Radius of rounded corners (defaults to 0.15 lines).
 #' @param label.size Size of label border in mm.
@@ -534,6 +537,16 @@ geom_label_md <- function(
   show.legend = NA,
   inherit.aes = TRUE
 ) {
+  if (identical(width, "auto")) {
+    cli::cli_abort(
+      c(
+        "{.code width = \"auto\"} is not available in {.fn geom_label_md}.",
+        "i" = "Give a width in inches, or use {.fn geom_text_md}."
+      ),
+      call = environment()
+    )
+  }
+  check_wrap_width(width)
   ggplot2::layer(
     data = data,
     mapping = mapping,

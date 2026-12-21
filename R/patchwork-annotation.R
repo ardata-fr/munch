@@ -82,7 +82,7 @@ munch_annotation <- function(
         "{.arg {arg}} must be one of:",
         "*" = "a character string",
         "*" = "an {.fn element_chunks} or {.fn element_md} object",
-        "*" = "a {.fn as_paragraph} / chunk object from 'flextable'",
+        "*" = "an {.fn as_paragraph} / chunk object from 'flextable'",
         "*" = "NULL"
       ))
     }
