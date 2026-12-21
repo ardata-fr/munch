@@ -15,7 +15,7 @@ theme elements, or geom_text_md() and geom_label_md() for annotations."><meta pr
 
     <a class="navbar-brand me-2" href="../index.html">munch</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.0.5.003</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.0.5.004</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -74,12 +74,12 @@ and custom colors not available in markdown).</p>
 
 
 <p>Only graphics devices that support 'systemfonts' are compatible:
-'ragg', 'svglite', or 'ggiraph'. Other devices (<code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code>,
-<code><a href="https://rdrr.io/r/grDevices/cairo.html" class="external-link">cairo_pdf()</a></code>, <code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">png()</a></code>, <code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">jpeg()</a></code>) may find other fonts, or draw them with
-other widths than measured, so that labels can be shifted; <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code> can
-still be used if the fonts are made available to it (e.g. via
-'extrafont'). See <code><a href="../articles/font-recipes.html">vignette("font-recipes")</a></code>
-for details.</p>
+'ragg', 'svglite' and 'ggiraph', and <code>portable_pdf()</code> of the package
+'portable' for PDF files. Other devices, such as <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code>, <code><a href="https://rdrr.io/r/grDevices/cairo.html" class="external-link">cairo_pdf()</a></code>,
+<code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">png()</a></code> or <code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">jpeg()</a></code>, may use another font, or draw it with widths other
+than those measured, so that labels can be shifted; 'munch' warns once
+when it draws on one of them. See <code><a href="../articles/font-recipes.html">vignette("font-recipes")</a></code> to choose
+the fonts, and for a way to use <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code>.</p>
 <p>Equations, written <code>$...$</code> and <code>$$...$$</code> in markdown (as in Pandoc) or
 created with <code><a href="https://davidgohel.github.io/flextable/reference/as_equation.html" class="external-link">flextable::as_equation()</a></code>, are drawn with the package
 'equatags' (R &gt;= 4.3); without it, their LaTeX source is written as text.

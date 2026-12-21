@@ -26,16 +26,17 @@ and custom colors not available in markdown).
 ## Limitations
 
 Only graphics devices that support 'systemfonts' are compatible: 'ragg',
-'svglite', or 'ggiraph'. Other devices
-([`pdf()`](https://rdrr.io/r/grDevices/pdf.html),
+'svglite' and 'ggiraph', and `portable_pdf()` of the package 'portable'
+for PDF files. Other devices, such as
+[`pdf()`](https://rdrr.io/r/grDevices/pdf.html),
 [`cairo_pdf()`](https://rdrr.io/r/grDevices/cairo.html),
-[`png()`](https://rdrr.io/r/grDevices/png.html),
-[`jpeg()`](https://rdrr.io/r/grDevices/png.html)) may find other fonts,
-or draw them with other widths than measured, so that labels can be
-shifted; [`pdf()`](https://rdrr.io/r/grDevices/pdf.html) can still be
-used if the fonts are made available to it (e.g. via 'extrafont'). See
+[`png()`](https://rdrr.io/r/grDevices/png.html) or
+[`jpeg()`](https://rdrr.io/r/grDevices/png.html), may use another font,
+or draw it with widths other than those measured, so that labels can be
+shifted; 'munch' warns once when it draws on one of them. See
 [`vignette("font-recipes")`](https://ardata-fr.github.io/munch/dev/articles/font-recipes.md)
-for details.
+to choose the fonts, and for a way to use
+[`pdf()`](https://rdrr.io/r/grDevices/pdf.html).
 
 Equations, written `$...$` and `$$...$$` in markdown (as in Pandoc) or
 created with

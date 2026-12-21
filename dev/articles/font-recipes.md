@@ -2,9 +2,10 @@
 
 ## The rule
 
-Draw the plot with a device of ‘ragg’, ‘svglite’ or ‘ggiraph’, and
-choose its fonts with a `font_set_*()` function of ‘gdtools’. Labels are
-then drawn exactly where ‘munch’ placed them.
+Draw the plot with a device of ‘ragg’, ‘svglite’ or ‘ggiraph’, or with
+`portable_pdf()` for a PDF file (see below), and choose its fonts with a
+`font_set_*()` function of ‘gdtools’. Labels are then drawn exactly
+where ‘munch’ placed them.
 
 The simplest choice is
 [`font_set_liberation()`](https://davidgohel.github.io/gdtools/reference/font_set_liberation.html).
@@ -55,10 +56,10 @@ text before the plot is drawn. It measures them with ‘gdtools’, from the
 font file that ‘systemfonts’ finds, kerning included. The device then
 draws the text.
 
-The devices of ‘ragg’, ‘svglite’ and ‘ggiraph’ find the same font file,
-through ‘systemfonts’, and draw the text with the widths measured. Other
-devices may find another font, or draw the same font with other widths;
-the labels are then shifted, overlap or are clipped.
+These devices find the same font file, through ‘systemfonts’, and draw
+the text with the widths measured. Other devices may find another font,
+or draw the same font with other widths; the labels are then shifted,
+overlap or are clipped.
 
 Ligatures, which some fonts use for pairs of letters such as “fi”, are
 not measured: a word that uses them can be drawn slightly narrower than
@@ -77,11 +78,28 @@ For images,
 [`ragg::agg_png()`](https://ragg.r-lib.org/reference/agg_png.html) and
 [`ragg::agg_jpeg()`](https://ragg.r-lib.org/reference/agg_jpeg.html)
 replace [`png()`](https://rdrr.io/r/grDevices/png.html) and
-[`jpeg()`](https://rdrr.io/r/grDevices/png.html). For a vector file,
-[`svglite::svglite()`](https://svglite.r-lib.org/reference/svglite.html)
-writes an SVG.
+[`jpeg()`](https://rdrr.io/r/grDevices/png.html). For an SVG file, use
+[`svglite::svglite()`](https://svglite.r-lib.org/reference/svglite.html).
 
-### When a PDF is required: `pdf()` and ‘extrafont’
+### PDF files
+
+The package [portable](https://github.com/r-lib/portable) provides
+`portable_pdf()`, a PDF device built on ‘systemfonts’, as ‘ragg’ and
+‘svglite’ are. It finds the fonts registered by ‘gdtools’, draws the
+text with the widths measured, and embeds the fonts in the file. It is
+still in development, and is installed from GitHub:
+
+``` r
+
+pak::pak("r-lib/portable")
+
+library(portable)
+portable_pdf("plot.pdf", width = 7, height = 5)
+print(p)
+dev.off()
+```
+
+### Without ‘portable’: `pdf()` and ‘extrafont’
 
 [`pdf()`](https://rdrr.io/r/grDevices/pdf.html) ignores ‘systemfonts’
 entirely. The ‘extrafont’ package imports TrueType fonts into

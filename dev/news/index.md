@@ -10,6 +10,9 @@
   point, so that a text can be drawn narrower or wider than measured (a
   line of “i” in Arial 11 pt, 18% narrower). The recommended devices are
   ‘ragg’, ‘svglite’ and ‘ggiraph’.
+- `portable_pdf()`, the PDF device of the package ‘portable’, built on
+  ‘systemfonts’, is recognised as compatible: it draws the text with the
+  widths measured by ‘munch’.
 - The vignettes were revised: the markdown syntax is described in full
   (strikethrough, links, images, equations),
   [`munch_annotation()`](https://ardata-fr.github.io/munch/dev/reference/munch_annotation.md)

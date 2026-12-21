@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">munch</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.0.5.003</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.0.5.004</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -74,9 +74,10 @@
 <div class="section level2">
 <h2 id="the-rule">The rule<a class="anchor" aria-label="anchor" href="#the-rule"></a>
 </h2>
-<p>Draw the plot with a device of ‘ragg’, ‘svglite’ or ‘ggiraph’, and
-choose its fonts with a <code>font_set_*()</code> function of ‘gdtools’.
-Labels are then drawn exactly where ‘munch’ placed them.</p>
+<p>Draw the plot with a device of ‘ragg’, ‘svglite’ or ‘ggiraph’, or
+with <code>portable_pdf()</code> for a PDF file (see below), and choose
+its fonts with a <code>font_set_*()</code> function of ‘gdtools’. Labels
+are then drawn exactly where ‘munch’ placed them.</p>
 <p>The simplest choice is <code><a href="https://davidgohel.github.io/gdtools/reference/font_set_liberation.html" class="external-link">font_set_liberation()</a></code>. It
 registers Liberation Sans, Serif and Mono in a single call, without
 internet access; these fonts are under the SIL Open Font License:</p>
@@ -114,10 +115,10 @@ from the <code>font_set</code> argument of <code><a href="https://davidgohel.git
 of text before the plot is drawn. It measures them with ‘gdtools’, from
 the font file that ‘systemfonts’ finds, kerning included. The device
 then draws the text.</p>
-<p>The devices of ‘ragg’, ‘svglite’ and ‘ggiraph’ find the same font
-file, through ‘systemfonts’, and draw the text with the widths measured.
-Other devices may find another font, or draw the same font with other
-widths; the labels are then shifted, overlap or are clipped.</p>
+<p>These devices find the same font file, through ‘systemfonts’, and
+draw the text with the widths measured. Other devices may find another
+font, or draw the same font with other widths; the labels are then
+shifted, overlap or are clipped.</p>
 <p>Ligatures, which some fonts use for pairs of letters such as “fi”,
 are not measured: a word that uses them can be drawn slightly narrower
 than measured.</p>
@@ -131,17 +132,34 @@ draw it with other widths than measured: labels can then be shifted.
 ‘munch’ warns once when it draws on one of them.</p>
 <p>For images, <code><a href="https://ragg.r-lib.org/reference/agg_png.html" class="external-link">ragg::agg_png()</a></code> and
 <code><a href="https://ragg.r-lib.org/reference/agg_jpeg.html" class="external-link">ragg::agg_jpeg()</a></code> replace <code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">png()</a></code> and
-<code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">jpeg()</a></code>. For a vector file, <code><a href="https://svglite.r-lib.org/reference/svglite.html" class="external-link">svglite::svglite()</a></code>
-writes an SVG.</p>
+<code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">jpeg()</a></code>. For an SVG file, use
+<code><a href="https://svglite.r-lib.org/reference/svglite.html" class="external-link">svglite::svglite()</a></code>.</p>
 <div class="section level3">
-<h3 id="when-a-pdf-is-required-pdf-and-extrafont">When a PDF is required: <code>pdf()</code> and ‘extrafont’<a class="anchor" aria-label="anchor" href="#when-a-pdf-is-required-pdf-and-extrafont"></a>
+<h3 id="pdf-files">PDF files<a class="anchor" aria-label="anchor" href="#pdf-files"></a>
+</h3>
+<p>The package <a href="https://github.com/r-lib/portable" class="external-link">portable</a>
+provides <code>portable_pdf()</code>, a PDF device built on
+‘systemfonts’, as ‘ragg’ and ‘svglite’ are. It finds the fonts
+registered by ‘gdtools’, draws the text with the widths measured, and
+embeds the fonts in the file. It is still in development, and is
+installed from GitHub:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"r-lib/portable"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">portable</span><span class="op">)</span></span>
+<span><span class="fu">portable_pdf</span><span class="op">(</span><span class="st">"plot.pdf"</span>, width <span class="op">=</span> <span class="fl">7</span>, height <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/grDevices/dev.html" class="external-link">dev.off</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="without-portable-pdf-and-extrafont">Without ‘portable’: <code>pdf()</code> and ‘extrafont’<a class="anchor" aria-label="anchor" href="#without-portable-pdf-and-extrafont"></a>
 </h3>
 <p><code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code> ignores ‘systemfonts’ entirely. The ‘extrafont’
 package imports TrueType fonts into <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code>, so that it draws
 the fonts that ‘munch’ measured. <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code> does not kern,
 though: pairs of letters such as “AV” are drawn a little wider than
 measured.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://davidgohel.github.io/gdtools/" class="external-link">gdtools</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ardata-fr.github.io/munch/">munch</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
@@ -200,7 +218,7 @@ Check, in this order:</p>
 <ol style="list-style-type: decimal">
 <li>
 <p><strong>Is the font found by measurement?</strong></p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">gdtools</span><span class="fu">::</span><span class="fu"><a href="https://davidgohel.github.io/gdtools/reference/font_family_exists.html" class="external-link">font_family_exists</a></span><span class="op">(</span><span class="st">"My Font"</span><span class="op">)</span></span></code></pre></div>
 <p>If <code>FALSE</code>, the font is not registered with ‘systemfonts’.
 Register it with <code><a href="https://davidgohel.github.io/gdtools/reference/register_gfont.html" class="external-link">register_gfont()</a></code>, <code><a href="https://davidgohel.github.io/gdtools/reference/font_set.html" class="external-link">font_set()</a></code>,
@@ -216,7 +234,7 @@ font.</p></li>
 <p><strong>Do both sides find the <em>same</em> font?</strong> Even
 when both find a font, it may not be the same file (another weight, or a
 substitute). Compare:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># What systemfonts resolves</span></span>
 <span><span class="fu">systemfonts</span><span class="fu">::</span><span class="fu"><a href="https://systemfonts.r-lib.org/reference/match_fonts.html" class="external-link">match_fonts</a></span><span class="op">(</span><span class="st">"My Font"</span><span class="op">)</span></span>
 <span></span>

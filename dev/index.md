@@ -47,10 +47,12 @@ pak::pak("ardata-fr/munch")
 
 ‘munch’ requires graphics devices that support ‘systemfonts’:
 [‘ragg’](https://ragg.r-lib.org/),
-[‘svglite’](https://svglite.r-lib.org/), or
-[‘ggiraph’](https://davidgohel.github.io/ggiraph/). Other devices may
-find other fonts, or draw them with other widths than measured, and
-‘munch’ warns when it draws on them. See
+[‘svglite’](https://svglite.r-lib.org/) or
+[‘ggiraph’](https://davidgohel.github.io/ggiraph/). For PDF files, use
+`portable_pdf()` of the package
+[‘portable’](https://github.com/r-lib/portable), still in development.
+Other devices may use another font, or draw it with widths other than
+those measured, and ‘munch’ warns when it draws on them. See
 [`vignette("font-recipes")`](https://ardata-fr.github.io/munch/dev/articles/font-recipes.md)
 for font configuration, alternative devices, and troubleshooting.
 
@@ -263,7 +265,7 @@ measurement.
 | Inline images | Yes | Yes |
 | Text wrapping | Yes | Yes (`textbox_grob()`) |
 | Integration with ‘flextable’ | Yes (shared chunk model) | No |
-| Supported devices | ‘ragg’, ‘svglite’, ‘ggiraph’ | Most R graphic devices |
+| Supported devices | ‘ragg’, ‘svglite’, ‘ggiraph’, ‘portable’ | Most R graphic devices |
 | Compiled code | No (pure R) | Yes (C++ via ‘Rcpp’) |
 
 ### with ‘marquee’
@@ -273,8 +275,9 @@ more markdown features (headings, lists, code blocks, custom spans).
 ‘munch’ focuses first on integration with ‘flextable’ chunks and
 advanced formatting not available in markdown.
 
-- ‘munch’ works with ‘ragg’, ‘svglite’ and ‘ggiraph’, and possibly
-  [`pdf()`](https://rdrr.io/r/grDevices/pdf.html) with some care (see
+- ‘munch’ works with ‘ragg’, ‘svglite’, ‘ggiraph’ and ‘portable’, and
+  possibly [`pdf()`](https://rdrr.io/r/grDevices/pdf.html) with some
+  care (see
   [`vignette("font-recipes")`](https://ardata-fr.github.io/munch/dev/articles/font-recipes.md)).
 - ‘marquee’ works on a wide range of R devices but not yet with
   ‘svglite’ or ‘ggiraph’.
