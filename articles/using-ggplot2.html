@@ -7,7 +7,7 @@
 <title>Using munch with ggplot2 • munch</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Open_Sans-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Open_Sans-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Using munch with ggplot2">
@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">munch</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.0.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.0.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -76,9 +76,25 @@
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ardata-fr.github.io/flextable-book/" class="external-link">flextable</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://davidgohel.github.io/gdtools/" class="external-link">gdtools</a></span><span class="op">)</span></span>
 <span><span class="va">fset</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://davidgohel.github.io/gdtools/reference/font_set_liberation.html" class="external-link">font_set_liberation</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html" class="external-link">set_theme</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Liberation Sans"</span>, base_size <span class="op">=</span> <span class="fl">11</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p>This vignette covers formatting in ‘ggplot2’ theme elements and text
-annotations using ‘munch’.</p>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/get_theme.html" class="external-link">set_theme</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="st">"Liberation Sans"</span>, base_size <span class="op">=</span> <span class="fl">11</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">r_logo</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Rhome.html" class="external-link">R.home</a></span><span class="op">(</span><span class="st">"doc"</span><span class="op">)</span>, <span class="st">"html"</span>, <span class="st">"logo.jpg"</span><span class="op">)</span></span></code></pre></div>
+<p>This vignette shows the three ways ‘munch’ formats the texts of a
+‘ggplot2’ plot:</p>
+<ul>
+<li>
+<code><a href="../reference/element_md.html">element_md()</a></code> writes the texts of the theme (titles,
+axes, legends) in markdown;</li>
+<li>
+<code><a href="../reference/element_chunks.html">element_chunks()</a></code> builds a text of the theme with the
+functions of ‘flextable’, for what markdown cannot express;</li>
+<li>
+<code><a href="../reference/geom_text_md.html">geom_text_md()</a></code> and <code><a href="../reference/geom_label_md.html">geom_label_md()</a></code> place
+markdown labels on the plot.</li>
+</ul>
+<p><code>code_font_family = "Liberation Mono"</code> appears in several
+examples. It gives a monospaced font to inline code: a font registered
+by <code><a href="https://davidgohel.github.io/gdtools/reference/font_set_liberation.html" class="external-link">gdtools::font_set_liberation()</a></code>, so that the examples do
+not depend on the fonts installed on the machine.</p>
 <div class="section level2">
 <h2 id="simple-markdown-with-element_md">Simple markdown with element_md()<a class="anchor" aria-label="anchor" href="#simple-markdown-with-element_md"></a>
 </h2>
@@ -111,16 +127,98 @@ labels and legends.</p>
 <span>    axis.title.y <span class="op">=</span> <span class="fu"><a href="../reference/element_md.html">element_md</a></span><span class="op">(</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
 <p><img src="using-ggplot2_files/figure-html/md-axes-1.png" class="r-plt" alt="" width="100%"></p>
+<div class="section level3">
+<h3 id="markdown-syntax">Markdown syntax<a class="anchor" aria-label="anchor" href="#markdown-syntax"></a>
+</h3>
+<p>The same markdown is understood everywhere in ‘munch’: theme
+elements, labels, grobs and ‘flextable’ cells.</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>Syntax</th>
+<th>Result</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>
+<code>**bold**</code>, <code>*italic*</code>
+</td>
+<td>
+<strong>bold</strong>, <em>italic</em>
+</td>
+</tr>
+<tr class="even">
+<td><code>`code`</code></td>
+<td>inline code, in <code>code_font_family</code>
+</td>
+</tr>
+<tr class="odd">
+<td><code>~~struck~~</code></td>
+<td>struck-through text</td>
+</tr>
+<tr class="even">
+<td><code>[text](url)</code></td>
+<td>underlined and coloured text; the URL is not kept</td>
+</tr>
+<tr class="odd">
+<td>
+<code>x^2^</code>, <code>H~2~O</code>
+</td>
+<td>superscript, subscript</td>
+</tr>
+<tr class="even">
+<td><code>![](path/to/image.png)</code></td>
+<td>an image, twice as high as the font size</td>
+</tr>
+<tr class="odd">
+<td>
+<code>$\pi r^2$</code>, <code>$$...$$</code>
+</td>
+<td>an equation in LaTeX, which needs the package ‘equatags’</td>
+</tr>
+<tr class="even">
+<td>two spaces at the end of a line</td>
+<td>a line break</td>
+</tr>
+<tr class="odd">
+<td>a blank line</td>
+<td>a new paragraph</td>
+</tr>
+</tbody>
+</table>
+<p>In an R string, a line break is written
+<code>"first line  \nsecond line"</code>, and a new paragraph
+<code>"first paragraph\n\nsecond paragraph"</code>.</p>
+<p>Superscripts and subscripts, as in Pandoc, contain no space unless it
+is escaped: <code>^a\ b^</code>.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">wt</span>, <span class="va">mpg</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"lm"</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, se <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"Linear fit, $R^2 = 0.75$"</span>,</span>
+<span>    subtitle <span class="op">=</span> <span class="st">"$$\\widehat{mpg} = \\beta_0 + \\beta_1 \\times wt$$"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span></span>
+<span>    plot.title <span class="op">=</span> <span class="fu"><a href="../reference/element_md.html">element_md</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>    plot.subtitle <span class="op">=</span> <span class="fu"><a href="../reference/element_md.html">element_md</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span></code></pre></div>
+<p><img src="using-ggplot2_files/figure-html/md-equation-1.png" class="r-plt" alt="" width="100%"></p>
 <blockquote>
-<p>For advanced markdown rendering (images, spans, custom CSS), see also
+<p>For markdown with spans and styles defined in CSS, see also
 <code>marquee::element_marquee()</code>.</p>
 </blockquote>
+</div>
 <div class="section level3">
 <h3 id="long-titles">Long titles<a class="anchor" aria-label="anchor" href="#long-titles"></a>
 </h3>
-<p>Titles, subtitles and captions wrap to the width of their column, and
-the plot keeps the space they need:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<p>Titles, subtitles and captions wrap to the width they span in the
+plot (the width of the panels, by default), and the plot keeps the
+height they need:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">long_title</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span></span>
 <span>  <span class="st">"A **long title** that needs several lines, because it is wider"</span>,</span>
 <span>  <span class="st">"than the *panel* of the plot"</span></span>
@@ -134,24 +232,41 @@ the plot keeps the space they need:</p>
 <p><img src="using-ggplot2_files/figure-html/long-title-1.png" class="r-plt" alt="" width="100%"></p>
 <p>With ‘patchwork’, or with a fixed aspect ratio such as
 <code><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html" class="external-link">coord_fixed()</a></code>, this width is not known when the height of
-the title is computed. The text may need more lines than the space kept
-for it, and its first lines are cut. Set the maximum width of the text
-with <code>width</code>, in inches:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+the title is computed. The text may then need more lines than the space
+kept for it, and its first lines are cut off. Set the maximum width of
+the text with <code>width</code>, in inches:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://patchwork.data-imaginist.com" class="external-link">patchwork</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">p</span> <span class="op">&lt;-</span> <span class="va">p</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>plot.title <span class="op">=</span> <span class="fu"><a href="../reference/element_md.html">element_md</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">2.5</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">p</span> <span class="op">|</span> <span class="va">p</span></span></code></pre></div>
 <p><img src="using-ggplot2_files/figure-html/long-title-patchwork-1.png" class="r-plt" alt="" width="100%"></p>
+<p>For the title, subtitle and caption of the whole patchwork, use
+<code><a href="../reference/munch_annotation.html">munch_annotation()</a></code> in place of
+<code><a href="https://patchwork.data-imaginist.com/reference/plot_annotation.html" class="external-link">patchwork::plot_annotation()</a></code>. They wrap to the width of the
+figure:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">p1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">mpg</span>, <span class="va">wt</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">hp</span>, <span class="va">wt</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">p1</span> <span class="op">+</span> <span class="va">p2</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="../reference/munch_annotation.html">munch_annotation</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"**Weight** of the cars, by *consumption* and by *power*"</span>,</span>
+<span>    theme <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>plot.title <span class="op">=</span> <span class="fu"><a href="../reference/element_md.html">element_md</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span></code></pre></div>
+<p><img src="using-ggplot2_files/figure-html/patchwork-annotation-1.png" class="r-plt" alt="" width="100%"></p>
+<p><code><a href="../reference/munch_annotation.html">munch_annotation()</a></code> also accepts an
+<code><a href="../reference/element_chunks.html">element_chunks()</a></code>, or a paragraph built with
+<code><a href="https://davidgohel.github.io/flextable/reference/as_paragraph.html" class="external-link">as_paragraph()</a></code>, for each of these texts.</p>
 </div>
 <div class="section level3">
 <h3 id="axis-tick-labels">Axis tick labels<a class="anchor" aria-label="anchor" href="#axis-tick-labels"></a>
 </h3>
-<p>The labels of axis ticks are markdown too: give them with the
-<code>labels</code> of the scale. Each label is placed as
-<code><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text()</a></code> places it, with its angle and
+<p>Axis tick labels can be markdown too: give them in the
+<code>labels</code> argument of the scale. Each label is placed as
+<code><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text()</a></code> would place it, with its angle and
 justification.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">species</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span><span class="va">Sepal.Length</span> <span class="op">~</span> <span class="va">Species</span>, data <span class="op">=</span> <span class="va">iris</span>, FUN <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">species</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">Species</span>, <span class="va">Sepal.Length</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -161,16 +276,16 @@ justification.</p>
 <span>  <span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>axis.text.x <span class="op">=</span> <span class="fu"><a href="../reference/element_md.html">element_md</a></span><span class="op">(</span>angle <span class="op">=</span> <span class="fl">30</span>, hjust <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="using-ggplot2_files/figure-html/md-ticks-1.png" class="r-plt" alt="" width="100%"></p>
-<p>This works for all labels that ‘ggplot2’ draws as a set: axis ticks,
-labels of colour bars, polar axes. <code><a href="../reference/element_chunks.html">element_chunks()</a></code> can not
-be used there: it draws one fixed text.</p>
+<p>This works for all the labels that ‘ggplot2’ draws as a set: axis
+ticks, colour bar labels and polar axes. <code><a href="../reference/element_chunks.html">element_chunks()</a></code>
+cannot be used there: it draws a single fixed text.</p>
 </div>
 <div class="section level3">
 <h3 id="legends">Legends<a class="anchor" aria-label="anchor" href="#legends"></a>
 </h3>
 <p><code>legend.text</code> and <code>legend.title</code> accept
 <code><a href="../reference/element_md.html">element_md()</a></code>, for keys as for colour bars:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">wt</span>, <span class="va">mpg</span>, colour <span class="op">=</span> <span class="va">hp</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"**Power**"</span><span class="op">)</span> <span class="op">+</span></span>
@@ -180,11 +295,10 @@ be used there: it draws one fixed text.</p>
 <span>    legend.text <span class="op">=</span> <span class="fu"><a href="../reference/element_md.html">element_md</a></span><span class="op">(</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
 <p><img src="using-ggplot2_files/figure-html/md-legend-1.png" class="r-plt" alt="" width="100%"></p>
-<p>Legend labels do not wrap, as with <code><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text()</a></code>: a
-long label is written on one line. Write a line break in the label (two
-spaces then <code>\n</code>, or a backslash then <code>\n</code>) to put
-it on several lines:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<p>As with <code><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text()</a></code>, legend labels do not wrap: a
+long label stays on one line. To split it, write a line break in the
+label, two spaces before <code>\n</code>:</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cyl_labels</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>  <span class="st">"**4** cylinders"</span>,</span>
 <span>  <span class="st">"**6** cylinders"</span>,</span>
@@ -197,14 +311,14 @@ it on several lines:</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.text <span class="op">=</span> <span class="fu"><a href="../reference/element_md.html">element_md</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">p</span></span></code></pre></div>
 <p><img src="using-ggplot2_files/figure-html/md-legend-lines-1.png" class="r-plt" alt="" width="100%"></p>
-<p>The keys are then unevenly spaced. This comes from ‘ggplot2’, with
-<code><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text()</a></code> too: a row of the legend has the height of
-its key (<code>legend.key.size</code>) or of its label, whichever is
-larger. A label on one line is lower than the key and is centred in the
-row; a label on two lines is higher and fills its row. For even spacing,
-make the keys lower than a label, so that each row has the height of its
-label, and set the space between rows:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<p>The keys are then unevenly spaced. This comes from ‘ggplot2’ and
+happens with <code><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text()</a></code> too: each row of the legend is
+as tall as its key (<code>legend.key.size</code>) or its label,
+whichever is taller. A one-line label is shorter than the key and is
+centred in its row; a two-line label is taller and fills its row. For
+even spacing, make the keys shorter than any label, so that each row is
+as tall as its label, and set the space between rows:</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span></span>
 <span>  legend.key.height <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/unit.html" class="external-link">unit</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="st">"lines"</span><span class="op">)</span>,</span>
 <span>  legend.key.spacing.y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/unit.html" class="external-link">unit</a></span><span class="op">(</span><span class="fl">4</span>, <span class="st">"pt"</span><span class="op">)</span></span>
@@ -215,9 +329,9 @@ label, and set the space between rows:</p>
 <h3 id="all-texts-of-a-plot">All texts of a plot<a class="anchor" aria-label="anchor" href="#all-texts-of-a-plot"></a>
 </h3>
 <p>Set <code><a href="../reference/element_md.html">element_md()</a></code> on the root element <code>text</code>
-to render all texts of the plot as markdown: titles, axes, legends and
-strips.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+to render all the texts of the plot as markdown: titles, axes, legends
+and strips.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">wt</span>, <span class="va">mpg</span>, colour <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">am</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html" class="external-link">facet_wrap</a></span><span class="op">(</span><span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"**"</span>, <span class="va">cyl</span>, <span class="st">"** cylinders"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -235,10 +349,13 @@ strips.</p>
 <div class="section level2">
 <h2 id="advanced-formatting-with-element_chunks">Advanced formatting with element_chunks()<a class="anchor" aria-label="anchor" href="#advanced-formatting-with-element_chunks"></a>
 </h2>
-<p><code><a href="../reference/element_chunks.html">element_chunks()</a></code> uses ‘flextable’ formatting functions
-(<code><a href="https://davidgohel.github.io/flextable/reference/as_paragraph.html" class="external-link">as_paragraph()</a></code>, <code><a href="https://davidgohel.github.io/flextable/reference/as_chunk.html" class="external-link">as_chunk()</a></code>, etc.) to build
-rich text with superscripts, subscripts, colors, and highlighting,
-features that markdown does not support.</p>
+<p><code><a href="../reference/element_chunks.html">element_chunks()</a></code> builds the text with the formatting
+functions of ‘flextable’ (<code><a href="https://davidgohel.github.io/flextable/reference/as_paragraph.html" class="external-link">as_paragraph()</a></code>,
+<code><a href="https://davidgohel.github.io/flextable/reference/as_chunk.html" class="external-link">as_chunk()</a></code>, …) instead of markdown. Use it for what
+markdown cannot express: coloured or highlighted text, and images of a
+given size. It is also convenient when the text is built by code from
+computed values, or when the same paragraph is used in a ‘flextable’
+table.</p>
 <div class="section level3">
 <h3 id="the-as_paragraph-vocabulary">The as_paragraph() vocabulary<a class="anchor" aria-label="anchor" href="#the-as_paragraph-vocabulary"></a>
 </h3>
@@ -293,7 +410,7 @@ features that markdown does not support.</p>
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">chunks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_paragraph.html" class="external-link">as_paragraph</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_b.html" class="external-link">as_b</a></span><span class="op">(</span><span class="st">"Bold"</span><span class="op">)</span>, <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_chunk.html" class="external-link">as_chunk</a></span><span class="op">(</span><span class="st">", "</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_i.html" class="external-link">as_i</a></span><span class="op">(</span><span class="st">"italic"</span><span class="op">)</span>, <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_chunk.html" class="external-link">as_chunk</a></span><span class="op">(</span><span class="st">", "</span><span class="op">)</span>,</span>
@@ -305,55 +422,27 @@ features that markdown does not support.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>plot.title <span class="op">=</span> <span class="fu"><a href="../reference/element_chunks.html">element_chunks</a></span><span class="op">(</span><span class="va">chunks</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="using-ggplot2_files/figure-html/chunks-overview-1.png" class="r-plt" alt="" width="100%"></p>
-</div>
-<div class="section level3">
-<h3 id="scientific-notation">Scientific notation<a class="anchor" aria-label="anchor" href="#scientific-notation"></a>
-</h3>
-<p>Superscripts and subscripts are essential for scientific text.
-<code><a href="../reference/element_chunks.html">element_chunks()</a></code> makes them straightforward:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">title_chunks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_paragraph.html" class="external-link">as_paragraph</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_chunk.html" class="external-link">as_chunk</a></span><span class="op">(</span><span class="st">"Analysis: "</span><span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_b.html" class="external-link">as_b</a></span><span class="op">(</span><span class="st">"R"</span><span class="op">)</span>, <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_sup.html" class="external-link">as_sup</a></span><span class="op">(</span><span class="st">"2"</span><span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_chunk.html" class="external-link">as_chunk</a></span><span class="op">(</span><span class="st">" = 0.87, "</span><span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_i.html" class="external-link">as_i</a></span><span class="op">(</span><span class="st">"p"</span><span class="op">)</span>, <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_chunk.html" class="external-link">as_chunk</a></span><span class="op">(</span><span class="st">" &lt; 0.001"</span><span class="op">)</span></span>
+<p>Built by code from computed values:</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">wt</span> <span class="op">~</span> <span class="va">mpg</span>, data <span class="op">=</span> <span class="va">mtcars</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">title_chunks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_paragraph.html" class="external-link">as_paragraph</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_i.html" class="external-link">as_i</a></span><span class="op">(</span><span class="st">"R"</span><span class="op">)</span>, <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_sup.html" class="external-link">as_sup</a></span><span class="op">(</span><span class="st">"2"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_chunk.html" class="external-link">as_chunk</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">" = %.2f, "</span>, <span class="va">fit</span><span class="op">$</span><span class="va">r.squared</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_i.html" class="external-link">as_i</a></span><span class="op">(</span><span class="st">"n"</span><span class="op">)</span>, <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_chunk.html" class="external-link">as_chunk</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">" = %d"</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">mtcars</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">mpg</span>, <span class="va">wt</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"lm"</span>, se <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_smooth.html" class="external-link">geom_smooth</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"lm"</span>, formula <span class="op">=</span> <span class="va">y</span> <span class="op">~</span> <span class="va">x</span>, se <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>plot.title <span class="op">=</span> <span class="fu"><a href="../reference/element_chunks.html">element_chunks</a></span><span class="op">(</span><span class="va">title_chunks</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="using-ggplot2_files/figure-html/stats-chunks-1.png" class="r-plt" alt="" width="100%"></p>
-<p>Chemical formulas:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">subtitle_chunks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_paragraph.html" class="external-link">as_paragraph</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_chunk.html" class="external-link">as_chunk</a></span><span class="op">(</span><span class="st">"Concentration of "</span><span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_b.html" class="external-link">as_b</a></span><span class="op">(</span><span class="st">"H"</span><span class="op">)</span>, <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_sub.html" class="external-link">as_sub</a></span><span class="op">(</span><span class="st">"2"</span><span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_b.html" class="external-link">as_b</a></span><span class="op">(</span><span class="st">"SO"</span><span class="op">)</span>, <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_sub.html" class="external-link">as_sub</a></span><span class="op">(</span><span class="st">"4"</span><span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_chunk.html" class="external-link">as_chunk</a></span><span class="op">(</span><span class="st">" in solution"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">mpg</span>, <span class="va">wt</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>plot.subtitle <span class="op">=</span> <span class="fu"><a href="../reference/element_chunks.html">element_chunks</a></span><span class="op">(</span><span class="va">subtitle_chunks</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="using-ggplot2_files/figure-html/chemical-chunks-1.png" class="r-plt" alt="" width="100%"></p>
-<p>Units with exponents:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">caption_chunks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_paragraph.html" class="external-link">as_paragraph</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_chunk.html" class="external-link">as_chunk</a></span><span class="op">(</span><span class="st">"Units: mol\u00B7L"</span><span class="op">)</span>, <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_sup.html" class="external-link">as_sup</a></span><span class="op">(</span><span class="st">"-1"</span><span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_chunk.html" class="external-link">as_chunk</a></span><span class="op">(</span><span class="st">" | Speed: m\u00B7s"</span><span class="op">)</span>, <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_sup.html" class="external-link">as_sup</a></span><span class="op">(</span><span class="st">"-2"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">mpg</span>, <span class="va">wt</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>plot.caption <span class="op">=</span> <span class="fu"><a href="../reference/element_chunks.html">element_chunks</a></span><span class="op">(</span><span class="va">caption_chunks</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="using-ggplot2_files/figure-html/units-chunks-1.png" class="r-plt" alt="" width="100%"></p>
 </div>
 <div class="section level3">
-<h3 id="colors-and-highlighting">Colors and highlighting<a class="anchor" aria-label="anchor" href="#colors-and-highlighting"></a>
+<h3 id="colours-and-highlighting">Colours and highlighting<a class="anchor" aria-label="anchor" href="#colours-and-highlighting"></a>
 </h3>
-<p><code><a href="https://davidgohel.github.io/flextable/reference/colorize.html" class="external-link">colorize()</a></code> and <code><a href="https://davidgohel.github.io/flextable/reference/as_highlight.html" class="external-link">as_highlight()</a></code> add color and
-background highlighting:</p>
+<p><code><a href="https://davidgohel.github.io/flextable/reference/colorize.html" class="external-link">colorize()</a></code> colours the text and
+<code><a href="https://davidgohel.github.io/flextable/reference/as_highlight.html" class="external-link">as_highlight()</a></code> colours its background:</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">title_chunks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_paragraph.html" class="external-link">as_paragraph</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_chunk.html" class="external-link">as_chunk</a></span><span class="op">(</span><span class="st">"Results: "</span><span class="op">)</span>,</span>
@@ -379,13 +468,10 @@ background highlighting:</p>
 <div class="section level3">
 <h3 id="images-in-theme-elements">Images in theme elements<a class="anchor" aria-label="anchor" href="#images-in-theme-elements"></a>
 </h3>
-<p><code><a href="https://davidgohel.github.io/flextable/reference/as_image.html" class="external-link">as_image()</a></code> embeds images inside
-<code><a href="../reference/element_chunks.html">element_chunks()</a></code>. This is useful for logos or icons in
-titles:</p>
+<p><code><a href="https://davidgohel.github.io/flextable/reference/as_image.html" class="external-link">as_image()</a></code> places an image of a given size, in inches,
+in the text. This is useful for logos or icons in titles:</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">r_logo</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Rhome.html" class="external-link">R.home</a></span><span class="op">(</span><span class="st">"doc"</span><span class="op">)</span>, <span class="st">"html"</span>, <span class="st">"logo.jpg"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">title_chunks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_paragraph.html" class="external-link">as_paragraph</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="va">title_chunks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_paragraph.html" class="external-link">as_paragraph</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_image.html" class="external-link">as_image</a></span><span class="op">(</span>src <span class="op">=</span> <span class="va">r_logo</span>, width <span class="op">=</span> <span class="fl">0.25</span>, height <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_chunk.html" class="external-link">as_chunk</a></span><span class="op">(</span><span class="st">" "</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://davidgohel.github.io/flextable/reference/as_b.html" class="external-link">as_b</a></span><span class="op">(</span><span class="st">"R Project"</span><span class="op">)</span>,</span>
@@ -400,7 +486,7 @@ titles:</p>
 <div class="section level3">
 <h3 id="layout-parameters">Layout parameters<a class="anchor" aria-label="anchor" href="#layout-parameters"></a>
 </h3>
-<p><code><a href="../reference/element_chunks.html">element_chunks()</a></code> accepts the same layout parameters as
+<p><code><a href="../reference/element_chunks.html">element_chunks()</a></code> accepts the layout parameters of
 <code><a href="../reference/element_md.html">element_md()</a></code>:</p>
 <table class="table">
 <thead><tr class="header">
@@ -425,10 +511,14 @@ titles:</p>
 <td>Line height multiplier</td>
 </tr>
 <tr class="odd">
-<td><code>margin</code></td>
-<td>Margins around text</td>
+<td><code>size</code></td>
+<td>Font size, in points</td>
 </tr>
 <tr class="even">
+<td><code>margin</code></td>
+<td>Margins around the text</td>
+</tr>
+<tr class="odd">
 <td><code>width</code></td>
 <td>Maximum width of the text, in inches</td>
 </tr>
@@ -449,9 +539,9 @@ titles:</p>
 <div class="section level2">
 <h2 id="text-annotations-with-geom_text_md-and-geom_label_md">Text annotations with geom_text_md() and geom_label_md()<a class="anchor" aria-label="anchor" href="#text-annotations-with-geom_text_md-and-geom_label_md"></a>
 </h2>
-<p><code><a href="../reference/geom_text_md.html">geom_text_md()</a></code> and <code><a href="../reference/geom_label_md.html">geom_label_md()</a></code> render
-markdown-formatted labels directly on the plot, similar to
-<code><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_text()</a></code> and <code><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_label()</a></code>.</p>
+<p><code><a href="../reference/geom_text_md.html">geom_text_md()</a></code> and <code><a href="../reference/geom_label_md.html">geom_label_md()</a></code> draw
+markdown labels on the plot, as <code><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_text()</a></code> and
+<code><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_label()</a></code> draw plain ones.</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">annotations</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">15</span>, <span class="fl">25</span>, <span class="fl">30</span><span class="op">)</span>,</span>
@@ -468,8 +558,8 @@ markdown-formatted labels directly on the plot, similar to
 <span>    code_font_family <span class="op">=</span> <span class="st">"Liberation Mono"</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
 <p><img src="using-ggplot2_files/figure-html/geom-text-basic-1.png" class="r-plt" alt="" width="100%"></p>
-<p><code><a href="../reference/geom_label_md.html">geom_label_md()</a></code> adds a background rectangle for better
-readability:</p>
+<p><code><a href="../reference/geom_label_md.html">geom_label_md()</a></code> draws a rectangle behind the text, which
+makes it easier to read over the data:</p>
 <div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">mpg</span>, <span class="va">wt</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
@@ -485,15 +575,14 @@ readability:</p>
 <div class="section level3">
 <h3 id="text-wrapping">Text wrapping<a class="anchor" aria-label="anchor" href="#text-wrapping"></a>
 </h3>
-<p><code><a href="../reference/geom_text_md.html">geom_text_md()</a></code> and <code><a href="../reference/geom_label_md.html">geom_label_md()</a></code> support
-the <code>width</code> parameter (in inches) for automatic line
-wrapping:</p>
+<p>With <code>width</code>, in inches, the labels wrap to this
+width:</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">15</span>, <span class="fl">30</span><span class="op">)</span>,</span>
 <span>  y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4</span>, <span class="fl">2.5</span><span class="op">)</span>,</span>
 <span>  label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"This is a **long annotation** that will be *wrapped* automatically when it exceeds the specified `width`."</span>,</span>
+<span>    <span class="st">"A **long annotation**, *wrapped* to the `width` given in the call."</span>,</span>
 <span>    <span class="st">"A shorter **note**."</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span>
@@ -511,12 +600,10 @@ wrapping:</p>
 <div class="section level3">
 <h3 id="images-in-labels">Images in labels<a class="anchor" aria-label="anchor" href="#images-in-labels"></a>
 </h3>
-<p>Use markdown image syntax <code>![](path)</code> to embed images in
-<code><a href="../reference/geom_label_md.html">geom_label_md()</a></code>:</p>
+<p>The markdown syntax <code>![](path)</code> places an image in a
+label:</p>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">r_logo</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Rhome.html" class="external-link">R.home</a></span><span class="op">(</span><span class="st">"doc"</span><span class="op">)</span>, <span class="st">"html"</span>, <span class="st">"logo.jpg"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="fl">20</span>, y <span class="op">=</span> <span class="fl">4</span>,</span>
 <span>  label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"Built with ![](%s) and **ggplot2**"</span>, <span class="va">r_logo</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
@@ -535,102 +622,106 @@ wrapping:</p>
 <div class="section level2">
 <h2 id="alignment-accuracy">Alignment accuracy<a class="anchor" aria-label="anchor" href="#alignment-accuracy"></a>
 </h2>
-<p>‘munch’ measures text with ‘gdtools’, from the font file: the advance
-widths of the glyphs and the kerning stored in the font, the adjustment
-of the space between some pairs of letters such as “AV”, “To” or “WA”.
-Devices such as ‘ragg’, ‘svglite’ or ‘ggiraph’ apply the same kerning
-when they draw the text, so words are drawn with the width measured, and
-right-aligned lines (<code>hjust = 1</code>) end at the right edge.</p>
-<p>Ligatures and other substitutions of glyphs made by some fonts are
-not measured: a word using them can be drawn slightly narrower than
-measured.</p>
-<p>The default <code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">png()</a></code> device of macOS (Quartz) does not
-kern: words such as “AVATAR” are drawn wider than measured (up to about
-7%), and can touch the next word. The Cairo devices
-<code><a href="https://rdrr.io/r/grDevices/cairo.html" class="external-link">cairo_pdf()</a></code> and <code>png(type = "cairo")</code> do not
-kern on Windows either, where R draws their text without the library
-‘Pango’. Use ‘ragg’ instead.</p>
+<p>‘munch’ places each word itself, from widths it measures in the font
+file. Draw the plot with a device of ‘ragg’, ‘svglite’ or ‘ggiraph’,
+which draw the text with these widths: other devices can shift the
+labels. <code><a href="../articles/font-recipes.html">vignette("font-recipes")</a></code> explains why, and how to
+choose the fonts.</p>
 </div>
 <div class="section level2">
 <h2 id="choosing-the-right-approach">Choosing the right approach<a class="anchor" aria-label="anchor" href="#choosing-the-right-approach"></a>
 </h2>
 <table class="table">
 <colgroup>
-<col width="14%">
-<col width="25%">
+<col width="15%">
+<col width="51%">
 <col width="33%">
-<col width="25%">
 </colgroup>
 <thead><tr class="header">
 <th>Feature</th>
-<th><code><a href="../reference/element_md.html">element_md()</a></code></th>
+<th>
+<code><a href="../reference/element_md.html">element_md()</a></code>, <code>geom_*_md()</code>
+</th>
 <th><code><a href="../reference/element_chunks.html">element_chunks()</a></code></th>
-<th><code>geom_*_md()</code></th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td>Bold / Italic</td>
+<td>Bold, italic</td>
 <td>
-<code>**text**</code> / <code>*text*</code>
+<code>**text**</code>, <code>*text*</code>
 </td>
 <td>
-<code><a href="https://davidgohel.github.io/flextable/reference/as_b.html" class="external-link">as_b()</a></code> / <code><a href="https://davidgohel.github.io/flextable/reference/as_i.html" class="external-link">as_i()</a></code>
-</td>
-<td>
-<code>**text**</code> / <code>*text*</code>
+<code><a href="https://davidgohel.github.io/flextable/reference/as_b.html" class="external-link">as_b()</a></code>, <code><a href="https://davidgohel.github.io/flextable/reference/as_i.html" class="external-link">as_i()</a></code>
 </td>
 </tr>
 <tr class="even">
 <td>Inline code</td>
 <td><code>`text`</code></td>
-<td>x</td>
-<td><code>`text`</code></td>
+<td>
+<code><a href="https://davidgohel.github.io/flextable/reference/as_chunk.html" class="external-link">as_chunk()</a></code> with a monospaced <code>font.family</code>
+in <code>props</code>
+</td>
 </tr>
 <tr class="odd">
-<td>Superscript</td>
-<td><code>x^2^</code></td>
-<td><code><a href="https://davidgohel.github.io/flextable/reference/as_sup.html" class="external-link">as_sup()</a></code></td>
-<td><code>x^2^</code></td>
+<td>Strikethrough</td>
+<td><code>~~text~~</code></td>
+<td>
+<code><a href="https://davidgohel.github.io/flextable/reference/as_chunk.html" class="external-link">as_chunk()</a></code> with
+<code>props = fp_text_lite(strike = TRUE)</code>
+</td>
 </tr>
 <tr class="even">
-<td>Subscript</td>
-<td><code>H~2~O</code></td>
-<td><code><a href="https://davidgohel.github.io/flextable/reference/as_sub.html" class="external-link">as_sub()</a></code></td>
-<td><code>H~2~O</code></td>
+<td>Superscript, subscript</td>
+<td>
+<code>x^2^</code>, <code>H~2~O</code>
+</td>
+<td>
+<code><a href="https://davidgohel.github.io/flextable/reference/as_sup.html" class="external-link">as_sup()</a></code>, <code><a href="https://davidgohel.github.io/flextable/reference/as_sub.html" class="external-link">as_sub()</a></code>
+</td>
 </tr>
 <tr class="odd">
-<td>Colors</td>
-<td>x</td>
+<td>Equations</td>
+<td>
+<code>$...$</code>, <code>$$...$$</code>
+</td>
+<td><code><a href="https://davidgohel.github.io/flextable/reference/as_equation.html" class="external-link">as_equation()</a></code></td>
+</tr>
+<tr class="even">
+<td>Images</td>
+<td>
+<code>![](path)</code>, twice as high as the font size</td>
+<td>
+<code><a href="https://davidgohel.github.io/flextable/reference/as_image.html" class="external-link">as_image()</a></code>, with a given size</td>
+</tr>
+<tr class="odd">
+<td>Colours</td>
+<td>No</td>
 <td><code><a href="https://davidgohel.github.io/flextable/reference/colorize.html" class="external-link">colorize()</a></code></td>
-<td>x</td>
 </tr>
 <tr class="even">
 <td>Highlighting</td>
-<td>x</td>
+<td>No</td>
 <td><code><a href="https://davidgohel.github.io/flextable/reference/as_highlight.html" class="external-link">as_highlight()</a></code></td>
-<td>x</td>
 </tr>
 <tr class="odd">
-<td>Use case</td>
-<td>Theme elements</td>
-<td>Theme elements</td>
-<td>Text annotations</td>
+<td>Axis tick and legend labels</td>
+<td>Yes</td>
+<td>No</td>
 </tr>
 </tbody>
 </table>
 <ul>
 <li>
-<strong><code><a href="../reference/element_md.html">element_md()</a></code></strong>, simple markdown in theme
-elements (titles, captions, axes).</li>
+<strong><code><a href="../reference/element_md.html">element_md()</a></code></strong>: markdown in the texts of
+the theme (titles, captions, axes, legends, strips).</li>
 <li>
-<strong><code><a href="../reference/element_chunks.html">element_chunks()</a></code></strong>, rich formatting with
-superscripts, subscripts, colors. Uses the same vocabulary as
-‘flextable’, making it easy to reuse patterns across plots and
-tables.</li>
+<strong><code><a href="../reference/element_chunks.html">element_chunks()</a></code></strong>: a text of the theme
+built with ‘flextable’ chunks, for colours, highlighting and images of a
+given size; the same paragraphs can be used in ‘flextable’ tables.</li>
 <li>
-<strong><code><a href="../reference/geom_text_md.html">geom_text_md()</a></code> /
-<code><a href="../reference/geom_label_md.html">geom_label_md()</a></code></strong>, markdown annotations placed at
-specific coordinates on the plot.</li>
+<strong><code><a href="../reference/geom_text_md.html">geom_text_md()</a></code>,
+<code><a href="../reference/geom_label_md.html">geom_label_md()</a></code></strong>: markdown labels placed at given
+coordinates of the plot.</li>
 </ul>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

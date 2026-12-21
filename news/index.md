@@ -1,6 +1,58 @@
 # Changelog
 
+## munch 0.0.5
+
+### Changes
+
+- `portable_pdf()`, the PDF device of the package ‘portable’ (on GitHub,
+  not yet on CRAN), no longer gives the device warning: built on
+  ‘systemfonts’, it draws the text with the widths measured by ‘munch’.
+  It is the recommended way to write a PDF file.
+- [`cairo_pdf()`](https://rdrr.io/r/grDevices/cairo.html) now gives the
+  device warning, as [`pdf()`](https://rdrr.io/r/grDevices/pdf.html) and
+  [`png()`](https://rdrr.io/r/grDevices/png.html) do: Cairo rounds the
+  width of each glyph to a whole point, so that a text can be drawn
+  narrower or wider than measured (a line of “i” in Arial 11 pt, 18%
+  narrower). Use ‘ragg’, ‘svglite’ or ‘ggiraph’, or `portable_pdf()` for
+  a PDF.
+- Wrong arguments give clear messages.
+  [`md_grob()`](https://ardata-fr.github.io/munch/reference/md_grob.md),
+  [`chunks_grob()`](https://ardata-fr.github.io/munch/reference/chunks_grob.md),
+  [`default_text_props()`](https://ardata-fr.github.io/munch/reference/default_text_props.md),
+  [`geom_text_md()`](https://ardata-fr.github.io/munch/reference/geom_text_md.md)
+  and
+  [`geom_label_md()`](https://ardata-fr.github.io/munch/reference/geom_label_md.md)
+  check their arguments, and the message names the argument, what was
+  expected and what was received. Before, a wrong value gave an error of
+  R such as “non-numeric argument to binary operator”, or was accepted
+  without a word (a negative `width`, a vector of texts in
+  [`md_grob()`](https://ardata-fr.github.io/munch/reference/md_grob.md),
+  an `img_baseline_ratio` above 1).
+- The warnings about images say that the image is left out, and where a
+  relative path is read from.
+- The vignettes were revised: the markdown syntax is described in full
+  (strikethrough, links, images, equations),
+  [`munch_annotation()`](https://ardata-fr.github.io/munch/reference/munch_annotation.md)
+  and the use of a column of markdown in ‘flextable’ are shown, and
+  [`vignette("font-recipes")`](https://ardata-fr.github.io/munch/articles/font-recipes.md)
+  starts with the rule to follow.
+
+### Bug fixes
+
+- [`as_paragraph_md()`](https://ardata-fr.github.io/munch/reference/as_paragraph_md.md):
+  an image was written as “character(0)” in the HTML output of
+  ‘flextable’. The image now has the alternative text of its markdown
+  (`![alt](path)`), as images made by
+  [`flextable::as_image()`](https://davidgohel.github.io/flextable/reference/as_image.html).
+- [`geom_label_md()`](https://ardata-fr.github.io/munch/reference/geom_label_md.md)
+  documented `width = "auto"`, which only
+  [`geom_text_md()`](https://ardata-fr.github.io/munch/reference/geom_text_md.md)
+  supports, and failed with an error of R when it was given. It now
+  refuses it with a clear message, and documents its own `width`.
+
 ## munch 0.0.4
+
+CRAN release: 2026-11-20
 
 ### New features
 

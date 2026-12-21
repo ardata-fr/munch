@@ -7,7 +7,7 @@
 <title>Font recipes • munch</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Open_Sans-0.4.10/font.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Open_Sans-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Font recipes">
@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">munch</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.0.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.0.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -71,109 +71,22 @@
     
     
 <div class="section level2">
-<h2 id="measurement-vs-rendering">Measurement vs rendering<a class="anchor" aria-label="anchor" href="#measurement-vs-rendering"></a>
+<h2 id="the-rule">The rule<a class="anchor" aria-label="anchor" href="#the-rule"></a>
 </h2>
-<p>Using fonts with ‘munch’ involves two independent steps:</p>
-<ol style="list-style-type: decimal">
-<li><p><strong>Measurement</strong>, ‘munch’ calls
-<code><a href="https://davidgohel.github.io/gdtools/reference/strings_sizes.html" class="external-link">gdtools::strings_sizes()</a></code> to compute text metrics (width,
-ascent, descent). Under the hood, ‘systemfonts’ locates the font file,
-then the metrics are read from this file with FreeType. Any font
-registered via <code><a href="https://systemfonts.r-lib.org/reference/register_font.html" class="external-link">systemfonts::register_font()</a></code>,
-<code><a href="https://davidgohel.github.io/gdtools/reference/register_gfont.html" class="external-link">gdtools::register_gfont()</a></code>,
-<code><a href="https://davidgohel.github.io/gdtools/reference/font_set.html" class="external-link">gdtools::font_set()</a></code>,
-<code><a href="https://davidgohel.github.io/gdtools/reference/font_set_liberation.html" class="external-link">gdtools::font_set_liberation()</a></code> or
-<code><a href="https://davidgohel.github.io/gdtools/reference/font_set_auto.html" class="external-link">gdtools::font_set_auto()</a></code> is found at measurement
-time.</p></li>
-<li><p><strong>Rendering</strong>, the graphic device draws the text.
-Each device has its own way of resolving font names. This is where
-mismatches happen: a font that measurement found may be invisible to the
-device, or vice versa.</p></li>
-</ol>
-<p>When both steps find the same font, the output is correct. When they
-disagree, text is positioned using one font’s metrics but drawn with
-another, leading to overlapping, clipping or misaligned labels.</p>
-<p>The font of a text comes from its chunk or its markdown, then from
-the theme (<code>base_family</code>), then from
-<code><a href="https://davidgohel.github.io/flextable/reference/set_flextable_defaults.html" class="external-link">flextable::set_flextable_defaults()</a></code>. The themes of
-‘ggplot2’ have no font by default: munch then uses the font of the
-flextable defaults, while ‘ggplot2’ draws its own texts, such as axis
-labels, with the default font of the device. Give a font to the theme so
-that all texts of the plot use the same font.</p>
-<p>Measurement applies the kerning of the font, as devices that kern do;
-see the section “Alignment accuracy” of
-<code><a href="../articles/using-ggplot2.html">vignette("using-ggplot2")</a></code>.</p>
-</div>
-<div class="section level2">
-<h2 id="which-devices-agree-with-measurement">Which devices agree with measurement?<a class="anchor" aria-label="anchor" href="#which-devices-agree-with-measurement"></a>
-</h2>
-<table style="width:100%;" class="table">
-<colgroup>
-<col width="23%">
-<col width="20%">
-<col width="14%">
-<col width="41%">
-</colgroup>
-<thead><tr class="header">
-<th>Device family</th>
-<th>Font lookup</th>
-<th>Kerning</th>
-<th>Agrees with measurement?</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>ragg, svglite, ggiraph</td>
-<td>‘systemfonts’</td>
-<td>Yes</td>
-<td>Always, same lookup on both sides</td>
-</tr>
-<tr class="even">
-<td>
-<code><a href="https://rdrr.io/r/grDevices/cairo.html" class="external-link">cairo_pdf()</a></code>, <code>png(type = "cairo")</code>
-</td>
-<td>fontconfig</td>
-<td>Yes, except on Windows</td>
-<td>Only for system-installed fonts, and not on Windows</td>
-</tr>
-<tr class="odd">
-<td><code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code></td>
-<td>Own engine</td>
-<td>No</td>
-<td>No guarantee, needs ‘extrafont’</td>
-</tr>
-<tr class="even">
-<td>
-<code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">png()</a></code>, <code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">jpeg()</a></code> (default type)</td>
-<td>Depends on the system</td>
-<td>No on macOS (Quartz)</td>
-<td>Only for system-installed fonts</td>
-</tr>
-</tbody>
-</table>
-<div class="section level3">
-<h3 id="systemfonts-devices-recommended">systemfonts devices (recommended)<a class="anchor" aria-label="anchor" href="#systemfonts-devices-recommended"></a>
-</h3>
-<p>Devices from ragg, svglite and ggiraph use ‘systemfonts’ for both
-measurement and rendering. Every registered font is visible on both
-sides.</p>
-<p>With svglite and ggiraph, the SVG file names the fonts, and the text
-is finally drawn by the browser or the viewer, which needs these fonts
-too. ‘ggiraph’ can embed them with HTML dependencies (for example
-<code><a href="https://davidgohel.github.io/gdtools/reference/liberationsansHtmlDependency.html" class="external-link">liberationsansHtmlDependency()</a></code>), ‘svglite’ with its
-argument <code>web_fonts</code>.</p>
-<p>The simplest approach is <code><a href="https://davidgohel.github.io/gdtools/reference/font_set_liberation.html" class="external-link">font_set_liberation()</a></code>, which
-registers Liberation Sans, Serif and Mono in a single call, no internet
-needed, SIL Open Font License:</p>
+<p>Draw the plot with a device of ‘ragg’, ‘svglite’ or ‘ggiraph’, or
+with <code>portable_pdf()</code> for a PDF file (see below), and choose
+its fonts with a <code>font_set_*()</code> function of ‘gdtools’. Labels
+are then drawn exactly where ‘munch’ placed them.</p>
+<p>The simplest choice is <code><a href="https://davidgohel.github.io/gdtools/reference/font_set_liberation.html" class="external-link">font_set_liberation()</a></code>. It
+registers Liberation Sans, Serif and Mono in a single call, without
+internet access; these fonts are under the SIL Open Font License:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://davidgohel.github.io/gdtools/" class="external-link">gdtools</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://davidgohel.github.io/gdtools/reference/font_set_liberation.html" class="external-link">font_set_liberation</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>For system-aware detection (Arial, Helvetica, etc. with Liberation as
-fallback), use <code><a href="https://davidgohel.github.io/gdtools/reference/font_set_auto.html" class="external-link">font_set_auto()</a></code>:</p>
+<p>To use the fonts of the system (Arial, Helvetica, …), with Liberation
+as a fallback, use <code><a href="https://davidgohel.github.io/gdtools/reference/font_set_auto.html" class="external-link">font_set_auto()</a></code>. For given fonts, such
+as a Google Font, use <code><a href="https://davidgohel.github.io/gdtools/reference/font_set.html" class="external-link">font_set()</a></code>:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://davidgohel.github.io/gdtools/reference/font_set_auto.html" class="external-link">font_set_auto</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>For specific fonts (e.g. a Google Font), use
-<code><a href="https://davidgohel.github.io/gdtools/reference/font_set.html" class="external-link">font_set()</a></code>:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ardata-fr.github.io/munch/">munch</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
@@ -184,87 +97,68 @@ fallback), use <code><a href="https://davidgohel.github.io/gdtools/reference/fon
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"**Open Sans** via *font_set()*"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span>base_family <span class="op">=</span> <span class="va">fonts</span><span class="op">$</span><span class="va">sans</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>plot.title <span class="op">=</span> <span class="fu"><a href="../reference/element_md.html">element_md</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>Give the font to the theme, as with <code>base_family</code> above.
+The themes of ‘ggplot2’ have no font by default: ‘munch’ would then use
+the font of the ‘flextable’ defaults, and ‘ggplot2’ the default font of
+the device, so the texts of the plot would not all use the same
+font.</p>
+<p>With ‘svglite’ and ‘ggiraph’, the SVG file only names the fonts: the
+browser that displays it needs them too. ‘ggiraph’ adds them to the page
+from the <code>font_set</code> argument of <code><a href="https://davidgohel.github.io/ggiraph/reference/girafe.html" class="external-link">girafe()</a></code>,
+‘svglite’ from its argument <code>web_fonts</code>.</p>
+</div>
+<div class="section level2">
+<h2 id="why-the-device-matters">Why the device matters<a class="anchor" aria-label="anchor" href="#why-the-device-matters"></a>
+</h2>
+<p>‘munch’ places each word itself, so it needs the width of every piece
+of text before the plot is drawn. It measures them with ‘gdtools’, from
+the font file that ‘systemfonts’ finds, kerning included. The device
+then draws the text.</p>
+<p>These devices find the same font file, through ‘systemfonts’, and
+draw the text with the widths measured. Other devices may find another
+font, or draw the same font with other widths; the labels are then
+shifted, overlap or are clipped.</p>
+<p>Ligatures, which some fonts use for pairs of letters such as “fi”,
+are not measured: a word that uses them can be drawn slightly narrower
+than measured.</p>
+</div>
+<div class="section level2">
+<h2 id="other-devices">Other devices<a class="anchor" aria-label="anchor" href="#other-devices"></a>
+</h2>
+<p>Other devices, such as <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code>, <code><a href="https://rdrr.io/r/grDevices/cairo.html" class="external-link">cairo_pdf()</a></code>,
+<code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">png()</a></code> and <code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">jpeg()</a></code>, may find another font, or
+draw it with other widths than measured: labels can then be shifted.
+‘munch’ warns once when it draws on one of them.</p>
+<p>For images, <code><a href="https://ragg.r-lib.org/reference/agg_png.html" class="external-link">ragg::agg_png()</a></code> and
+<code><a href="https://ragg.r-lib.org/reference/agg_jpeg.html" class="external-link">ragg::agg_jpeg()</a></code> replace <code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">png()</a></code> and
+<code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">jpeg()</a></code>. For an SVG file, use
+<code><a href="https://svglite.r-lib.org/reference/svglite.html" class="external-link">svglite::svglite()</a></code>.</p>
+<div class="section level3">
+<h3 id="pdf-files">PDF files<a class="anchor" aria-label="anchor" href="#pdf-files"></a>
+</h3>
+<p>The package <a href="https://github.com/r-lib/portable" class="external-link">portable</a>
+provides <code>portable_pdf()</code>, a PDF device built on
+‘systemfonts’, as ‘ragg’ and ‘svglite’ are. It finds the fonts
+registered by ‘gdtools’, draws the text with the widths measured, and
+embeds the fonts in the file. It is still in development, and is
+installed from GitHub:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"r-lib/portable"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">portable</span><span class="op">)</span></span>
+<span><span class="fu">portable_pdf</span><span class="op">(</span><span class="st">"plot.pdf"</span>, width <span class="op">=</span> <span class="fl">7</span>, height <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/grDevices/dev.html" class="external-link">dev.off</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
-<h3 id="cairo-devices">Cairo devices<a class="anchor" aria-label="anchor" href="#cairo-devices"></a>
+<h3 id="without-portable-pdf-and-extrafont">Without ‘portable’: <code>pdf()</code> and ‘extrafont’<a class="anchor" aria-label="anchor" href="#without-portable-pdf-and-extrafont"></a>
 </h3>
-<p>With Cairo devices (<code><a href="https://rdrr.io/r/grDevices/cairo.html" class="external-link">cairo_pdf()</a></code>,
-<code>png(type = "cairo")</code>), font lookup differs between the two
-steps: measurement goes through ‘systemfonts’, rendering goes through
-<strong>fontconfig</strong>. Fontconfig only scans system-installed
-fonts.</p>
-<p>This means:</p>
-<ul>
-<li>
-<strong>System fonts</strong> (e.g. Arial, Helvetica), measurement
-and rendering agree. Everything works.</li>
-<li>
-<strong>Google Fonts</strong> via <code><a href="https://davidgohel.github.io/gdtools/reference/register_gfont.html" class="external-link">register_gfont()</a></code>,
-found by measurement but not necessarily by fontconfig, depending on
-where the cache is.</li>
-<li>
-<strong>Liberation fonts</strong> via
-<code><a href="https://davidgohel.github.io/gdtools/reference/font_set_liberation.html" class="external-link">font_set_liberation()</a></code> (or individual
-<code>register_liberation*()</code>), found by measurement only.
-Rendering falls back silently unless the fonts are also installed at the
-OS level.</li>
-</ul>
-<p>Use <code>font_family_exists(system_only = TRUE)</code> to check
-whether a font is installed at the system level:</p>
+<p><code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code> ignores ‘systemfonts’ entirely. The ‘extrafont’
+package imports TrueType fonts into <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code>, so that it draws
+the fonts that ‘munch’ measured. <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code> does not kern,
+though: pairs of letters such as “AV” are drawn a little wider than
+measured.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://davidgohel.github.io/gdtools/" class="external-link">gdtools</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Found by measurement (systemfonts + registry)?</span></span>
-<span><span class="fu"><a href="https://davidgohel.github.io/gdtools/reference/font_family_exists.html" class="external-link">font_family_exists</a></span><span class="op">(</span><span class="st">"sans"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] TRUE</span></span>
-<span></span>
-<span><span class="co"># Installed at the system level?</span></span>
-<span><span class="fu"><a href="https://davidgohel.github.io/gdtools/reference/font_family_exists.html" class="external-link">font_family_exists</a></span><span class="op">(</span><span class="st">"sans"</span>, system_only <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
-<p>Cairo devices kern the text only when R draws it with the library
-‘Pango’, which is the case of R on macOS and, usually, on Linux. The
-builds of R for Windows do not have ‘Pango’: Cairo devices draw the text
-without kerning, so words such as “AVATAR” are drawn wider than measured
-(up to about 7%). Check it with
-<code>grDevices::grSoftVersion()["pango"]</code>, empty without ‘Pango’.
-‘munch’ warns when <code><a href="https://rdrr.io/r/grDevices/cairo.html" class="external-link">cairo_pdf()</a></code> is used without ‘Pango’;
-prefer ‘ragg’ on Windows.</p>
-<p>‘munch’ recognizes <code><a href="https://rdrr.io/r/grDevices/cairo.html" class="external-link">cairo_pdf()</a></code>, but not
-<code>png(type = "cairo")</code>: its device name, <code>"png"</code>,
-is the same as with other types. Set
-<code>options(munch.skip_device_check = TRUE)</code> to avoid the
-compatibility warning with this device.</p>
-</div>
-<div class="section level3">
-<h3 id="bitmap-devices-png-and-jpeg">Bitmap devices <code>png()</code> and <code>jpeg()</code><a class="anchor" aria-label="anchor" href="#bitmap-devices-png-and-jpeg"></a>
-</h3>
-<p>With their default type, <code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">png()</a></code> and <code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">jpeg()</a></code>
-use the graphics engine of the system: Cairo on Linux (see above),
-Quartz on macOS, GDI on Windows. They find fonts installed at the system
-level, not fonts registered with ‘systemfonts’ only. Prefer
-<code><a href="https://ragg.r-lib.org/reference/agg_png.html" class="external-link">ragg::agg_png()</a></code> and <code><a href="https://ragg.r-lib.org/reference/agg_jpeg.html" class="external-link">ragg::agg_jpeg()</a></code>, which
-are drop-in replacements.</p>
-</div>
-<div class="section level3">
-<h3 id="the-pdf-device-and-extrafont">The <code>pdf()</code> device and extrafont<a class="anchor" aria-label="anchor" href="#the-pdf-device-and-extrafont"></a>
-</h3>
-<p>The standard <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code> device uses its own font engine and
-ignores ‘systemfonts’ entirely.</p>
-<p>‘munch’ uses ‘gdtools’ (which reads the font files found by
-‘systemfonts’) for text measurement. For the output to be correct, the
-fonts used by ‘munch’ must also be known to <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code>.</p>
-<p>The ‘extrafont’ package bridges this gap: it imports TrueType fonts
-into R’s PDF device by generating font metric files that
-<code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code> can use.</p>
-<p><strong>The key requirement</strong>: every font used in the plot
-must be available to both ‘systemfonts’ (for measurement) and
-<code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code> (for rendering). If a font is registered with
-‘systemfonts’ but not with <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code>, the text metrics will not
-match the rendering and the output will have positioning errors.</p>
-<div class="section level4">
-<h4 id="example-exporting-a-munch-plot-to-pdf">Example: exporting a munch plot to PDF<a class="anchor" aria-label="anchor" href="#example-exporting-a-munch-plot-to-pdf"></a>
-</h4>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://davidgohel.github.io/gdtools/" class="external-link">gdtools</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ardata-fr.github.io/munch/">munch</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
@@ -296,127 +190,50 @@ match the rendering and the output will have positioning errors.</p>
 <p>The steps are:</p>
 <ol style="list-style-type: decimal">
 <li>
-<strong>Install fonts at the system level</strong>, both “Arial” and
-“Courier New” must be installed as system fonts.</li>
+<strong>Install the fonts on the system</strong>: “Arial” and
+“Courier New” must both be installed as system fonts.</li>
 <li>
-<strong>Import fonts once</strong> with
-<code>extrafont::font_import()</code>, this scans system fonts and
-creates metric files for <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code>. Only needed once.</li>
+<strong>Import the fonts once</strong> with
+<code>extrafont::font_import()</code>: it scans the system fonts and
+writes metric files for <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code>.</li>
 <li>
-<strong>Load fonts each session</strong> with
-<code>extrafont::loadfonts()</code>, this registers the imported fonts
+<strong>Load the fonts in each session</strong> with
+<code>extrafont::loadfonts()</code>: it registers the imported fonts
 with <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code> for the current session.</li>
 <li>
 <strong>Disable the device check</strong> with
-<code>options(munch.skip_device_check = TRUE)</code>, since you have
-ensured font concordance manually, the warning is no longer needed.</li>
+<code>options(munch.skip_device_check = TRUE)</code>: you have made sure
+that both steps use the same fonts, so the warning is no longer
+needed.</li>
 </ol>
-<blockquote>
-<p><strong>Note</strong>: <code><a href="https://rdrr.io/r/grDevices/cairo.html" class="external-link">cairo_pdf()</a></code> is a simpler
-alternative. It finds system-installed fonts with fontconfig, so they
-work without ‘extrafont’. Use <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code> + ‘extrafont’ only when
-<code><a href="https://rdrr.io/r/grDevices/cairo.html" class="external-link">cairo_pdf()</a></code> is not available.</p>
-</blockquote>
 </div>
-</div>
-</div>
-<div class="section level2">
-<h2 id="font-sources-at-a-glance">Font sources at a glance<a class="anchor" aria-label="anchor" href="#font-sources-at-a-glance"></a>
-</h2>
-<table class="table">
-<colgroup>
-<col width="13%">
-<col width="13%">
-<col width="27%">
-<col width="35%">
-<col width="9%">
-</colgroup>
-<thead><tr class="header">
-<th>Font source</th>
-<th>Measurement</th>
-<th>ragg / svglite / ggiraph</th>
-<th>Cairo devices, <code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">png()</a></code>, <code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">jpeg()</a></code>
-</th>
-<th><code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code></th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>System font</td>
-<td>Yes</td>
-<td>Yes</td>
-<td>Yes</td>
-<td>Via extrafont</td>
-</tr>
-<tr class="even">
-<td><code><a href="https://davidgohel.github.io/gdtools/reference/register_gfont.html" class="external-link">register_gfont()</a></code></td>
-<td>Yes</td>
-<td>Yes</td>
-<td>Depends on cache location</td>
-<td>No</td>
-</tr>
-<tr class="odd">
-<td><code><a href="https://davidgohel.github.io/gdtools/reference/font_set_liberation.html" class="external-link">font_set_liberation()</a></code></td>
-<td>Yes</td>
-<td>Yes</td>
-<td>No (unless OS-installed)</td>
-<td>No</td>
-</tr>
-<tr class="even">
-<td><code><a href="https://davidgohel.github.io/gdtools/reference/font_set_auto.html" class="external-link">font_set_auto()</a></code></td>
-<td>Yes</td>
-<td>Yes</td>
-<td>System fonts only</td>
-<td>No</td>
-</tr>
-<tr class="odd">
-<td><code><a href="https://davidgohel.github.io/gdtools/reference/font_set.html" class="external-link">font_set()</a></code></td>
-<td>Yes</td>
-<td>Yes</td>
-<td>System fonts only</td>
-<td>No</td>
-</tr>
-</tbody>
-</table>
 </div>
 <div class="section level2">
 <h2 id="diagnosing-font-problems">Diagnosing font problems<a class="anchor" aria-label="anchor" href="#diagnosing-font-problems"></a>
 </h2>
-<p>When text looks wrong (wrong font, misaligned labels), the cause is
-almost always a measurement/rendering disagreement. Here is a quick
-checklist:</p>
+<p>When the text looks wrong (wrong font, misaligned labels), the cause
+is almost always a disagreement between measurement and rendering.
+Check, in this order:</p>
 <ol style="list-style-type: decimal">
 <li>
 <p><strong>Is the font found by measurement?</strong></p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">gdtools</span><span class="fu">::</span><span class="fu"><a href="https://davidgohel.github.io/gdtools/reference/font_family_exists.html" class="external-link">font_family_exists</a></span><span class="op">(</span><span class="st">"My Font"</span><span class="op">)</span></span></code></pre></div>
-<p>If <code>FALSE</code>: the font is not registered with ‘systemfonts’.
+<p>If <code>FALSE</code>, the font is not registered with ‘systemfonts’.
 Register it with <code><a href="https://davidgohel.github.io/gdtools/reference/register_gfont.html" class="external-link">register_gfont()</a></code>, <code><a href="https://davidgohel.github.io/gdtools/reference/font_set.html" class="external-link">font_set()</a></code>,
 or <code><a href="https://systemfonts.r-lib.org/reference/register_font.html" class="external-link">systemfonts::register_font()</a></code>.</p>
 </li>
-<li>
-<p><strong>Is the font found by the device?</strong></p>
-<ul>
-<li>
-<p>For Cairo devices, <code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">png()</a></code> and
-<code><a href="https://rdrr.io/r/grDevices/png.html" class="external-link">jpeg()</a></code>:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">gdtools</span><span class="fu">::</span><span class="fu"><a href="https://davidgohel.github.io/gdtools/reference/font_family_exists.html" class="external-link">font_family_exists</a></span><span class="op">(</span><span class="st">"My Font"</span>, system_only <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p>If <code>FALSE</code>: the font is not system-installed. Either
-install it at the OS level or switch to a ‘systemfonts’ device (ragg,
-svglite).</p>
-</li>
-<li><p>For <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code>: check that
-<code>extrafont::fonts()</code> includes the family.</p></li>
-<li><p>For ragg/svglite/ggiraph: if step 1 passed, this always works.
-With svglite and ggiraph, the browser that displays the SVG also needs
-the font (see above).</p></li>
-</ul>
-</li>
+<li><p><strong>Is the device one of ‘ragg’, ‘svglite’ or
+‘ggiraph’?</strong> If not, switch to one of them (see “Other devices”
+above). With <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code>, check that
+<code>extrafont::fonts()</code> includes the family. With ‘svglite’ and
+‘ggiraph’, check that the browser that displays the SVG has the
+font.</p></li>
 <li>
 <p><strong>Do both sides find the <em>same</em> font?</strong> Even
-when both find a font, it may not be the same file (e.g. a different
-weight or a substitution). Compare:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+when both find a font, it may not be the same file (another weight, or a
+substitute). Compare:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># What systemfonts resolves</span></span>
 <span><span class="fu">systemfonts</span><span class="fu">::</span><span class="fu"><a href="https://systemfonts.r-lib.org/reference/match_fonts.html" class="external-link">match_fonts</a></span><span class="op">(</span><span class="st">"My Font"</span><span class="op">)</span></span>
 <span></span>

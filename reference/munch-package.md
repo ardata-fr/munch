@@ -26,18 +26,17 @@ and custom colors not available in markdown).
 ## Limitations
 
 Only graphics devices that support 'systemfonts' are compatible: 'ragg',
-'svglite', or 'ggiraph'. The
-[`cairo_pdf()`](https://rdrr.io/r/grDevices/cairo.html) device is also
-supported when fonts are installed at the system level, except on
-Windows, where it does not apply the kerning of the fonts: words are
-drawn wider than measured. Standard R devices
-([`pdf()`](https://rdrr.io/r/grDevices/pdf.html),
-[`png()`](https://rdrr.io/r/grDevices/png.html),
-[`jpeg()`](https://rdrr.io/r/grDevices/png.html)) are not compatible but
-can still produce correct output if fonts are made available to the
-device (e.g. via 'extrafont'). See
+'svglite' and 'ggiraph', and `portable_pdf()` of the package 'portable'
+for PDF files. Other devices, such as
+[`pdf()`](https://rdrr.io/r/grDevices/pdf.html),
+[`cairo_pdf()`](https://rdrr.io/r/grDevices/cairo.html),
+[`png()`](https://rdrr.io/r/grDevices/png.html) or
+[`jpeg()`](https://rdrr.io/r/grDevices/png.html), may use another font,
+or draw it with widths other than those measured, so that labels can be
+shifted; 'munch' warns once when it draws on one of them. See
 [`vignette("font-recipes")`](https://ardata-fr.github.io/munch/articles/font-recipes.md)
-for details.
+to choose the fonts, and for a way to use
+[`pdf()`](https://rdrr.io/r/grDevices/pdf.html).
 
 Equations, written `$...$` and `$$...$$` in markdown (as in Pandoc) or
 created with

@@ -7,12 +7,12 @@
 <title>Rich Inline Text for grid Graphics and flextable • munch</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Open_Sans-0.4.10/font.css" rel="stylesheet">
+<script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Open_Sans-0.5.0/font.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Rich Inline Text for grid Graphics and flextable">
-<meta name="description" content="Renders rich inline text (bold, italic, code, links, images) in grid graphics and ggplot2, from markdown or flextable chunks. Provides grobs, theme elements, and geometry layers for styled text rendering. Only works with graphics devices that support systemfonts, such as those provided by ragg, svglite, or ggiraph. The cairo_pdf device is also supported when fonts are installed at the system level, except on Windows, where it ignores the spacing between pairs of letters stored in the fonts.">
-<meta property="og:description" content="Renders rich inline text (bold, italic, code, links, images) in grid graphics and ggplot2, from markdown or flextable chunks. Provides grobs, theme elements, and geometry layers for styled text rendering. Only works with graphics devices that support systemfonts, such as those provided by ragg, svglite, or ggiraph. The cairo_pdf device is also supported when fonts are installed at the system level, except on Windows, where it ignores the spacing between pairs of letters stored in the fonts.">
+<meta name="description" content="Renders rich inline text (bold, italic, code, links, images) in grid graphics and ggplot2, from markdown or flextable chunks. Provides grobs, theme elements, and geometry layers for styled text rendering. Only works with graphics devices that support systemfonts, such as those provided by ragg, svglite, or ggiraph.">
+<meta property="og:description" content="Renders rich inline text (bold, italic, code, links, images) in grid graphics and ggplot2, from markdown or flextable chunks. Provides grobs, theme elements, and geometry layers for styled text rendering. Only works with graphics devices that support systemfonts, such as those provided by ragg, svglite, or ggiraph.">
 <meta property="og:image" content="https://ardata-fr.github.io/munch/logo.png">
 </head>
 <body>
@@ -23,7 +23,7 @@
 
     <a class="navbar-brand me-2" href="index.html">munch</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.0.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.0.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -71,8 +71,8 @@
 </blockquote>
 <p>‘munch’ started as internal code in ‘flextable’ for rendering rich text with ‘grid’. It was extracted into its own package to also serve ‘ggiraph’ and to provide unified formatting between ‘ggplot2’ graphics and ‘flextable’ tables.</p>
 <p>‘munch’ lets you produce this annotated graphic:</p>
-<p><img src="reference/figures/README-unnamed-chunk-2-1.png" alt="" width="672px"></p>
-<p>The title, subtitle, caption and axis labels above are all built with <code><a href="reference/element_chunks.html">element_chunks()</a></code> and ‘flextable’ paragraph objects, bold, italic, colors, highlights, superscripts, subscripts, strikethrough and an embedded image.</p>
+<p><img src="reference/figures/README-readme-plot-1.png" alt="" width="672px"></p>
+<p>The title, the axis titles and the caption are markdown, written with <code><a href="reference/element_md.html">element_md()</a></code>: bold, italic, inline code, a long text that wraps and an image. The subtitle replaces the legend: it is built with <code><a href="reference/element_chunks.html">element_chunks()</a></code> and ‘flextable’ paragraphs, with coloured names and shaded counts. The label in the panel is a <code><a href="reference/geom_label_md.html">geom_label_md()</a></code>, wrapped to a given width, with a superscript.</p>
 <table class="table">
 <colgroup>
 <col width="33%">
@@ -124,7 +124,7 @@
 <div class="section level2">
 <h2 id="supported-graphics-devices">Supported graphics devices<a class="anchor" aria-label="anchor" href="#supported-graphics-devices"></a>
 </h2>
-<p>‘munch’ requires graphics devices that support ‘systemfonts’: <a href="https://ragg.r-lib.org/" class="external-link">‘ragg’</a>, <a href="https://svglite.r-lib.org/" class="external-link">‘svglite’</a>, or <a href="https://davidgohel.github.io/ggiraph/" class="external-link">‘ggiraph’</a>. ‘cairo’ devices are also supported when fonts are installed at the system level, except on Windows, where they draw words without kerning, wider than measured. See <code><a href="articles/font-recipes.html">vignette("font-recipes")</a></code> for font configuration, alternative devices, and troubleshooting.</p>
+<p>‘munch’ requires graphics devices that support ‘systemfonts’: <a href="https://ragg.r-lib.org/" class="external-link">‘ragg’</a>, <a href="https://svglite.r-lib.org/" class="external-link">‘svglite’</a> or <a href="https://davidgohel.github.io/ggiraph/" class="external-link">‘ggiraph’</a>. For PDF files, use <code>portable_pdf()</code> of the package <a href="https://github.com/r-lib/portable" class="external-link">‘portable’</a>, still in development. Other devices may use another font, or draw it with widths other than those measured, and ‘munch’ warns when it draws on them. See <code><a href="articles/font-recipes.html">vignette("font-recipes")</a></code> for font configuration, alternative devices, and troubleshooting.</p>
 </div>
 <div class="section level2">
 <h2 id="quick-start">Quick start<a class="anchor" aria-label="anchor" href="#quick-start"></a>
@@ -301,9 +301,9 @@
 <h2 id="comparisons">Comparisons<a class="anchor" aria-label="anchor" href="#comparisons"></a>
 </h2>
 <div class="section level3">
-<h3 id="gridtext">‘gridtext’<a class="anchor" aria-label="anchor" href="#gridtext"></a>
+<h3 id="gridtext-and-ggtext">‘gridtext’ and ‘ggtext’<a class="anchor" aria-label="anchor" href="#gridtext-and-ggtext"></a>
 </h3>
-<p><a href="https://wilkelab.org/gridtext/" class="external-link">‘gridtext’</a> by Claus O. Wilke (used by <a href="https://wilkelab.org/ggtext/" class="external-link">‘ggtext’</a>) renders formatted text via a subset of HTML/CSS. ‘munch’ takes a different approach: it uses markdown or ‘flextable’ chunks as input and relies on ‘systemfonts’ for text measurement.</p>
+<p><a href="https://wilkelab.org/gridtext/" class="external-link">‘gridtext’</a> by Claus O. Wilke (used by <a href="https://wilkelab.org/ggtext/" class="external-link">‘ggtext’</a>) renders formatted text from markdown and a subset of HTML/CSS. ‘munch’ takes a different approach: it uses markdown or ‘flextable’ chunks as input and relies on ‘systemfonts’ for text measurement.</p>
 <table class="table">
 <colgroup>
 <col width="33%">
@@ -319,12 +319,17 @@
 <tr>
 <td>Input format</td>
 <td>Markdown, flextable chunks</td>
-<td>HTML / CSS subset</td>
+<td>Markdown, HTML / CSS subset</td>
 </tr>
 <tr>
 <td>Superscript / subscript</td>
-<td>Yes (<code><a href="https://davidgohel.github.io/flextable/reference/as_sup.html" class="external-link">as_sup()</a></code>, <code><a href="https://davidgohel.github.io/flextable/reference/as_sub.html" class="external-link">as_sub()</a></code>)</td>
+<td>Yes (<code>x^2^</code>, <code>H~2~O</code>, <code><a href="https://davidgohel.github.io/flextable/reference/as_sup.html" class="external-link">as_sup()</a></code>, <code><a href="https://davidgohel.github.io/flextable/reference/as_sub.html" class="external-link">as_sub()</a></code>)</td>
 <td>Yes (<code>&lt;sup&gt;</code>, <code>&lt;sub&gt;</code>)</td>
+</tr>
+<tr>
+<td>Equations</td>
+<td>Yes (<code>$...$</code>, with ‘equatags’)</td>
+<td>No</td>
 </tr>
 <tr>
 <td>Custom colors / highlight</td>
@@ -348,7 +353,7 @@
 </tr>
 <tr>
 <td>Supported devices</td>
-<td>‘ragg’, ‘svglite’, ‘ggiraph’, cairo</td>
+<td>‘ragg’, ‘svglite’, ‘ggiraph’, ‘portable’</td>
 <td>Most R graphic devices</td>
 </tr>
 <tr>
@@ -360,13 +365,13 @@
 </table>
 </div>
 <div class="section level3">
-<h3 id="with-marquee">with ‘marquee’<a class="anchor" aria-label="anchor" href="#with-marquee"></a>
+<h3 id="marquee">‘marquee’<a class="anchor" aria-label="anchor" href="#marquee"></a>
 </h3>
 <p><a href="https://marquee.r-lib.org/" class="external-link">‘marquee’</a> by Thomas Lin Pedersen offers more markdown features (headings, lists, code blocks, custom spans). ‘munch’ focuses first on integration with ‘flextable’ chunks and advanced formatting not available in markdown.</p>
 <ul>
-<li>‘munch’ works with ‘ragg’, ‘svglite’, ‘ggiraph’, <code><a href="https://rdrr.io/r/grDevices/cairo.html" class="external-link">cairo_pdf()</a></code> and <code>png(type = "cairo")</code> (except on Windows), and possibly <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code> with some care (see <code><a href="articles/font-recipes.html">vignette("font-recipes")</a></code>).</li>
-<li>‘marquee’ works on a wide range of R devices but not yet with ‘svglite’ or ‘ggiraph’.</li>
 <li>With markdown, ‘munch’ only handles inline formatting (paragraphs are separated by an empty line), while ‘marquee’ also handles blocks such as headings, lists and code blocks.</li>
+<li>‘marquee’ works on most R graphic devices. ‘munch’ works with ‘ragg’, ‘svglite’, ‘ggiraph’ and ‘portable’, and possibly <code><a href="https://rdrr.io/r/grDevices/pdf.html" class="external-link">pdf()</a></code> with some care (see <code><a href="articles/font-recipes.html">vignette("font-recipes")</a></code>).</li>
+<li>‘munch’ shares its paragraphs with ‘flextable’, so the same text can be written in a table and in a plot, and it draws equations.</li>
 </ul>
 </div>
 </div>

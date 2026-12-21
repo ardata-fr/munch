@@ -8,10 +8,27 @@ library(flextable)
 library(gdtools)
 fset <- font_set_liberation()
 set_theme(theme_minimal(base_family = "Liberation Sans", base_size = 11))
+r_logo <- file.path(R.home("doc"), "html", "logo.jpg")
 ```
 
-This vignette covers formatting in ‘ggplot2’ theme elements and text
-annotations using ‘munch’.
+This vignette shows the three ways ‘munch’ formats the texts of a
+‘ggplot2’ plot:
+
+- [`element_md()`](https://ardata-fr.github.io/munch/reference/element_md.md)
+  writes the texts of the theme (titles, axes, legends) in markdown;
+- [`element_chunks()`](https://ardata-fr.github.io/munch/reference/element_chunks.md)
+  builds a text of the theme with the functions of ‘flextable’, for what
+  markdown cannot express;
+- [`geom_text_md()`](https://ardata-fr.github.io/munch/reference/geom_text_md.md)
+  and
+  [`geom_label_md()`](https://ardata-fr.github.io/munch/reference/geom_label_md.md)
+  place markdown labels on the plot.
+
+`code_font_family = "Liberation Mono"` appears in several examples. It
+gives a monospaced font to inline code: a font registered by
+[`gdtools::font_set_liberation()`](https://davidgohel.github.io/gdtools/reference/font_set_liberation.html),
+so that the examples do not depend on the fonts installed on the
+machine.
 
 ## Simple markdown with element_md()
 
@@ -55,13 +72,54 @@ ggplot(mtcars, aes(hp, mpg)) +
 
 ![](using-ggplot2_files/figure-html/md-axes-1.png)
 
-> For advanced markdown rendering (images, spans, custom CSS), see also
+### Markdown syntax
+
+The same markdown is understood everywhere in ‘munch’: theme elements,
+labels, grobs and ‘flextable’ cells.
+
+| Syntax | Result |
+|----|----|
+| `**bold**`, `*italic*` | **bold**, *italic* |
+| `` `code` `` | inline code, in `code_font_family` |
+| `~~struck~~` | struck-through text |
+| `[text](url)` | underlined and coloured text; the URL is not kept |
+| `x^2^`, `H~2~O` | superscript, subscript |
+| `![](path/to/image.png)` | an image, twice as high as the font size |
+| `$\pi r^2$`, `$$...$$` | an equation in LaTeX, which needs the package ‘equatags’ |
+| two spaces at the end of a line | a line break |
+| a blank line | a new paragraph |
+
+In an R string, a line break is written `"first line \nsecond line"`,
+and a new paragraph `"first paragraph\n\nsecond paragraph"`.
+
+Superscripts and subscripts, as in Pandoc, contain no space unless it is
+escaped: `^a\ b^`.
+
+``` r
+
+ggplot(mtcars, aes(wt, mpg)) +
+  geom_point() +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +
+  labs(
+    title = "Linear fit, $R^2 = 0.75$",
+    subtitle = "$$\\widehat{mpg} = \\beta_0 + \\beta_1 \\times wt$$"
+  ) +
+  theme(
+    plot.title = element_md(),
+    plot.subtitle = element_md()
+  )
+```
+
+![](using-ggplot2_files/figure-html/md-equation-1.png)
+
+> For markdown with spans and styles defined in CSS, see also
 > `marquee::element_marquee()`.
 
 ### Long titles
 
-Titles, subtitles and captions wrap to the width of their column, and
-the plot keeps the space they need:
+Titles, subtitles and captions wrap to the width they span in the plot
+(the width of the panels, by default), and the plot keeps the height
+they need:
 
 ``` r
 
@@ -82,8 +140,9 @@ p
 With ‘patchwork’, or with a fixed aspect ratio such as
 [`coord_fixed()`](https://ggplot2.tidyverse.org/reference/coord_fixed.html),
 this width is not known when the height of the title is computed. The
-text may need more lines than the space kept for it, and its first lines
-are cut. Set the maximum width of the text with `width`, in inches:
+text may then need more lines than the space kept for it, and its first
+lines are cut off. Set the maximum width of the text with `width`, in
+inches:
 
 ``` r
 
@@ -95,12 +154,39 @@ p | p
 
 ![](using-ggplot2_files/figure-html/long-title-patchwork-1.png)
 
+For the title, subtitle and caption of the whole patchwork, use
+[`munch_annotation()`](https://ardata-fr.github.io/munch/reference/munch_annotation.md)
+in place of
+[`patchwork::plot_annotation()`](https://patchwork.data-imaginist.com/reference/plot_annotation.html).
+They wrap to the width of the figure:
+
+``` r
+
+p1 <- ggplot(mtcars, aes(mpg, wt)) + geom_point()
+p2 <- ggplot(mtcars, aes(hp, wt)) + geom_point()
+
+p1 + p2 +
+  munch_annotation(
+    title = "**Weight** of the cars, by *consumption* and by *power*",
+    theme = theme(plot.title = element_md())
+  )
+```
+
+![](using-ggplot2_files/figure-html/patchwork-annotation-1.png)
+
+[`munch_annotation()`](https://ardata-fr.github.io/munch/reference/munch_annotation.md)
+also accepts an
+[`element_chunks()`](https://ardata-fr.github.io/munch/reference/element_chunks.md),
+or a paragraph built with
+[`as_paragraph()`](https://davidgohel.github.io/flextable/reference/as_paragraph.html),
+for each of these texts.
+
 ### Axis tick labels
 
-The labels of axis ticks are markdown too: give them with the `labels`
+Axis tick labels can be markdown too: give them in the `labels` argument
 of the scale. Each label is placed as
 [`element_text()`](https://ggplot2.tidyverse.org/reference/element.html)
-places it, with its angle and justification.
+would place it, with its angle and justification.
 
 ``` r
 
@@ -116,10 +202,10 @@ ggplot(species, aes(Species, Sepal.Length)) +
 
 ![](using-ggplot2_files/figure-html/md-ticks-1.png)
 
-This works for all labels that ‘ggplot2’ draws as a set: axis ticks,
-labels of colour bars, polar axes.
+This works for all the labels that ‘ggplot2’ draws as a set: axis ticks,
+colour bar labels and polar axes.
 [`element_chunks()`](https://ardata-fr.github.io/munch/reference/element_chunks.md)
-can not be used there: it draws one fixed text.
+cannot be used there: it draws a single fixed text.
 
 ### Legends
 
@@ -141,11 +227,10 @@ ggplot(mtcars, aes(wt, mpg, colour = hp)) +
 
 ![](using-ggplot2_files/figure-html/md-legend-1.png)
 
-Legend labels do not wrap, as with
-[`element_text()`](https://ggplot2.tidyverse.org/reference/element.html):
-a long label is written on one line. Write a line break in the label
-(two spaces then `\n`, or a backslash then `\n`) to put it on several
-lines:
+As with
+[`element_text()`](https://ggplot2.tidyverse.org/reference/element.html),
+legend labels do not wrap: a long label stays on one line. To split it,
+write a line break in the label, two spaces before `\n`:
 
 ``` r
 
@@ -164,14 +249,14 @@ p
 
 ![](using-ggplot2_files/figure-html/md-legend-lines-1.png)
 
-The keys are then unevenly spaced. This comes from ‘ggplot2’, with
+The keys are then unevenly spaced. This comes from ‘ggplot2’ and happens
+with
 [`element_text()`](https://ggplot2.tidyverse.org/reference/element.html)
-too: a row of the legend has the height of its key (`legend.key.size`)
-or of its label, whichever is larger. A label on one line is lower than
-the key and is centred in the row; a label on two lines is higher and
-fills its row. For even spacing, make the keys lower than a label, so
-that each row has the height of its label, and set the space between
-rows:
+too: each row of the legend is as tall as its key (`legend.key.size`) or
+its label, whichever is taller. A one-line label is shorter than the key
+and is centred in its row; a two-line label is taller and fills its row.
+For even spacing, make the keys shorter than any label, so that each row
+is as tall as its label, and set the space between rows:
 
 ``` r
 
@@ -187,8 +272,8 @@ p + theme(
 
 Set
 [`element_md()`](https://ardata-fr.github.io/munch/reference/element_md.md)
-on the root element `text` to render all texts of the plot as markdown:
-titles, axes, legends and strips.
+on the root element `text` to render all the texts of the plot as
+markdown: titles, axes, legends and strips.
 
 ``` r
 
@@ -210,11 +295,13 @@ ggplot(mtcars, aes(wt, mpg, colour = factor(am))) +
 ## Advanced formatting with element_chunks()
 
 [`element_chunks()`](https://ardata-fr.github.io/munch/reference/element_chunks.md)
-uses ‘flextable’ formatting functions
+builds the text with the formatting functions of ‘flextable’
 ([`as_paragraph()`](https://davidgohel.github.io/flextable/reference/as_paragraph.html),
 [`as_chunk()`](https://davidgohel.github.io/flextable/reference/as_chunk.html),
-etc.) to build rich text with superscripts, subscripts, colors, and
-highlighting, features that markdown does not support.
+…) instead of markdown. Use it for what markdown cannot express:
+coloured or highlighted text, and images of a given size. It is also
+convenient when the text is built by code from computed values, or when
+the same paragraph is used in a ‘flextable’ table.
 
 ### The as_paragraph() vocabulary
 
@@ -247,69 +334,32 @@ ggplot(mtcars, aes(mpg, wt)) +
 
 ![](using-ggplot2_files/figure-html/chunks-overview-1.png)
 
-### Scientific notation
-
-Superscripts and subscripts are essential for scientific text.
-[`element_chunks()`](https://ardata-fr.github.io/munch/reference/element_chunks.md)
-makes them straightforward:
+Built by code from computed values:
 
 ``` r
 
+fit <- summary(lm(wt ~ mpg, data = mtcars))
+
 title_chunks <- as_paragraph(
-  as_chunk("Analysis: "),
-  as_b("R"), as_sup("2"),
-  as_chunk(" = 0.87, "),
-  as_i("p"), as_chunk(" < 0.001")
+  as_i("R"), as_sup("2"),
+  as_chunk(sprintf(" = %.2f, ", fit$r.squared)),
+  as_i("n"), as_chunk(sprintf(" = %d", nrow(mtcars)))
 )
 
 ggplot(mtcars, aes(mpg, wt)) +
   geom_point() +
-  geom_smooth(method = "lm", se = FALSE) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +
   theme(plot.title = element_chunks(title_chunks))
 ```
 
 ![](using-ggplot2_files/figure-html/stats-chunks-1.png)
 
-Chemical formulas:
-
-``` r
-
-subtitle_chunks <- as_paragraph(
-  as_chunk("Concentration of "),
-  as_b("H"), as_sub("2"),
-  as_b("SO"), as_sub("4"),
-  as_chunk(" in solution")
-)
-
-ggplot(mtcars, aes(mpg, wt)) +
-  geom_point() +
-  theme(plot.subtitle = element_chunks(subtitle_chunks))
-```
-
-![](using-ggplot2_files/figure-html/chemical-chunks-1.png)
-
-Units with exponents:
-
-``` r
-
-caption_chunks <- as_paragraph(
-  as_chunk("Units: mol\u00B7L"), as_sup("-1"),
-  as_chunk(" | Speed: m\u00B7s"), as_sup("-2")
-)
-
-ggplot(mtcars, aes(mpg, wt)) +
-  geom_point() +
-  theme(plot.caption = element_chunks(caption_chunks))
-```
-
-![](using-ggplot2_files/figure-html/units-chunks-1.png)
-
-### Colors and highlighting
+### Colours and highlighting
 
 [`colorize()`](https://davidgohel.github.io/flextable/reference/colorize.html)
-and
+colours the text and
 [`as_highlight()`](https://davidgohel.github.io/flextable/reference/as_highlight.html)
-add color and background highlighting:
+colours its background:
 
 ``` r
 
@@ -339,13 +389,10 @@ ggplot(mtcars, aes(mpg, wt)) +
 ### Images in theme elements
 
 [`as_image()`](https://davidgohel.github.io/flextable/reference/as_image.html)
-embeds images inside
-[`element_chunks()`](https://ardata-fr.github.io/munch/reference/element_chunks.md).
-This is useful for logos or icons in titles:
+places an image of a given size, in inches, in the text. This is useful
+for logos or icons in titles:
 
 ``` r
-
-r_logo <- file.path(R.home("doc"), "html", "logo.jpg")
 
 title_chunks <- as_paragraph(
   as_image(src = r_logo, width = 0.25, height = 0.2),
@@ -364,7 +411,7 @@ ggplot(mtcars, aes(mpg, wt)) +
 ### Layout parameters
 
 [`element_chunks()`](https://ardata-fr.github.io/munch/reference/element_chunks.md)
-accepts the same layout parameters as
+accepts the layout parameters of
 [`element_md()`](https://ardata-fr.github.io/munch/reference/element_md.md):
 
 | Parameter    | Description                          |
@@ -373,7 +420,8 @@ accepts the same layout parameters as
 | `vjust`      | Vertical justification (0-1)         |
 | `angle`      | Text rotation angle                  |
 | `lineheight` | Line height multiplier               |
-| `margin`     | Margins around text                  |
+| `size`       | Font size, in points                 |
+| `margin`     | Margins around the text              |
 | `width`      | Maximum width of the text, in inches |
 
 ``` r
@@ -395,10 +443,11 @@ ggplot(mtcars, aes(mpg, wt)) +
 [`geom_text_md()`](https://ardata-fr.github.io/munch/reference/geom_text_md.md)
 and
 [`geom_label_md()`](https://ardata-fr.github.io/munch/reference/geom_label_md.md)
-render markdown-formatted labels directly on the plot, similar to
+draw markdown labels on the plot, as
 [`geom_text()`](https://ggplot2.tidyverse.org/reference/geom_text.html)
 and
-[`geom_label()`](https://ggplot2.tidyverse.org/reference/geom_text.html).
+[`geom_label()`](https://ggplot2.tidyverse.org/reference/geom_text.html)
+draw plain ones.
 
 ``` r
 
@@ -421,7 +470,8 @@ ggplot(mtcars, aes(mpg, wt)) +
 ![](using-ggplot2_files/figure-html/geom-text-basic-1.png)
 
 [`geom_label_md()`](https://ardata-fr.github.io/munch/reference/geom_label_md.md)
-adds a background rectangle for better readability:
+draws a rectangle behind the text, which makes it easier to read over
+the data:
 
 ``` r
 
@@ -441,10 +491,7 @@ ggplot(mtcars, aes(mpg, wt)) +
 
 ### Text wrapping
 
-[`geom_text_md()`](https://ardata-fr.github.io/munch/reference/geom_text_md.md)
-and
-[`geom_label_md()`](https://ardata-fr.github.io/munch/reference/geom_label_md.md)
-support the `width` parameter (in inches) for automatic line wrapping:
+With `width`, in inches, the labels wrap to this width:
 
 ``` r
 
@@ -452,7 +499,7 @@ df <- data.frame(
   x = c(15, 30),
   y = c(4, 2.5),
   label = c(
-    "This is a **long annotation** that will be *wrapped* automatically when it exceeds the specified `width`.",
+    "A **long annotation**, *wrapped* to the `width` given in the call.",
     "A shorter **note**."
   )
 )
@@ -471,12 +518,9 @@ ggplot(mtcars, aes(mpg, wt)) +
 
 ### Images in labels
 
-Use markdown image syntax `![](path)` to embed images in
-[`geom_label_md()`](https://ardata-fr.github.io/munch/reference/geom_label_md.md):
+The markdown syntax `![](path)` places an image in a label:
 
 ``` r
-
-r_logo <- file.path(R.home("doc"), "html", "logo.jpg")
 
 df <- data.frame(
   x = 20, y = 4,
@@ -497,43 +541,34 @@ ggplot(mtcars, aes(mpg, wt)) +
 
 ## Alignment accuracy
 
-‘munch’ measures text with ‘gdtools’, from the font file: the advance
-widths of the glyphs and the kerning stored in the font, the adjustment
-of the space between some pairs of letters such as “AV”, “To” or “WA”.
-Devices such as ‘ragg’, ‘svglite’ or ‘ggiraph’ apply the same kerning
-when they draw the text, so words are drawn with the width measured, and
-right-aligned lines (`hjust = 1`) end at the right edge.
-
-Ligatures and other substitutions of glyphs made by some fonts are not
-measured: a word using them can be drawn slightly narrower than
-measured.
-
-The default [`png()`](https://rdrr.io/r/grDevices/png.html) device of
-macOS (Quartz) does not kern: words such as “AVATAR” are drawn wider
-than measured (up to about 7%), and can touch the next word. The Cairo
-devices [`cairo_pdf()`](https://rdrr.io/r/grDevices/cairo.html) and
-`png(type = "cairo")` do not kern on Windows either, where R draws their
-text without the library ‘Pango’. Use ‘ragg’ instead.
+‘munch’ places each word itself, from widths it measures in the font
+file. Draw the plot with a device of ‘ragg’, ‘svglite’ or ‘ggiraph’,
+which draw the text with these widths: other devices can shift the
+labels.
+[`vignette("font-recipes")`](https://ardata-fr.github.io/munch/articles/font-recipes.md)
+explains why, and how to choose the fonts.
 
 ## Choosing the right approach
 
-| Feature | [`element_md()`](https://ardata-fr.github.io/munch/reference/element_md.md) | [`element_chunks()`](https://ardata-fr.github.io/munch/reference/element_chunks.md) | `geom_*_md()` |
-|----|----|----|----|
-| Bold / Italic | `**text**` / `*text*` | [`as_b()`](https://davidgohel.github.io/flextable/reference/as_b.html) / [`as_i()`](https://davidgohel.github.io/flextable/reference/as_i.html) | `**text**` / `*text*` |
-| Inline code | `` `text` `` | x | `` `text` `` |
-| Superscript | `x^2^` | [`as_sup()`](https://davidgohel.github.io/flextable/reference/as_sup.html) | `x^2^` |
-| Subscript | `H~2~O` | [`as_sub()`](https://davidgohel.github.io/flextable/reference/as_sub.html) | `H~2~O` |
-| Colors | x | [`colorize()`](https://davidgohel.github.io/flextable/reference/colorize.html) | x |
-| Highlighting | x | [`as_highlight()`](https://davidgohel.github.io/flextable/reference/as_highlight.html) | x |
-| Use case | Theme elements | Theme elements | Text annotations |
+| Feature | [`element_md()`](https://ardata-fr.github.io/munch/reference/element_md.md), `geom_*_md()` | [`element_chunks()`](https://ardata-fr.github.io/munch/reference/element_chunks.md) |
+|----|----|----|
+| Bold, italic | `**text**`, `*text*` | [`as_b()`](https://davidgohel.github.io/flextable/reference/as_b.html), [`as_i()`](https://davidgohel.github.io/flextable/reference/as_i.html) |
+| Inline code | `` `text` `` | [`as_chunk()`](https://davidgohel.github.io/flextable/reference/as_chunk.html) with a monospaced `font.family` in `props` |
+| Strikethrough | `~~text~~` | [`as_chunk()`](https://davidgohel.github.io/flextable/reference/as_chunk.html) with `props = fp_text_lite(strike = TRUE)` |
+| Superscript, subscript | `x^2^`, `H~2~O` | [`as_sup()`](https://davidgohel.github.io/flextable/reference/as_sup.html), [`as_sub()`](https://davidgohel.github.io/flextable/reference/as_sub.html) |
+| Equations | `$...$`, `$$...$$` | [`as_equation()`](https://davidgohel.github.io/flextable/reference/as_equation.html) |
+| Images | `![](path)`, twice as high as the font size | [`as_image()`](https://davidgohel.github.io/flextable/reference/as_image.html), with a given size |
+| Colours | No | [`colorize()`](https://davidgohel.github.io/flextable/reference/colorize.html) |
+| Highlighting | No | [`as_highlight()`](https://davidgohel.github.io/flextable/reference/as_highlight.html) |
+| Axis tick and legend labels | Yes | No |
 
-- **[`element_md()`](https://ardata-fr.github.io/munch/reference/element_md.md)**,
-  simple markdown in theme elements (titles, captions, axes).
-- **[`element_chunks()`](https://ardata-fr.github.io/munch/reference/element_chunks.md)**,
-  rich formatting with superscripts, subscripts, colors. Uses the same
-  vocabulary as ‘flextable’, making it easy to reuse patterns across
-  plots and tables.
-- **[`geom_text_md()`](https://ardata-fr.github.io/munch/reference/geom_text_md.md)
-  /
-  [`geom_label_md()`](https://ardata-fr.github.io/munch/reference/geom_label_md.md)**,
-  markdown annotations placed at specific coordinates on the plot.
+- **[`element_md()`](https://ardata-fr.github.io/munch/reference/element_md.md)**:
+  markdown in the texts of the theme (titles, captions, axes, legends,
+  strips).
+- **[`element_chunks()`](https://ardata-fr.github.io/munch/reference/element_chunks.md)**:
+  a text of the theme built with ‘flextable’ chunks, for colours,
+  highlighting and images of a given size; the same paragraphs can be
+  used in ‘flextable’ tables.
+- **[`geom_text_md()`](https://ardata-fr.github.io/munch/reference/geom_text_md.md),
+  [`geom_label_md()`](https://ardata-fr.github.io/munch/reference/geom_label_md.md)**:
+  markdown labels placed at given coordinates of the plot.
