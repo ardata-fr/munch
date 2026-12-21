@@ -13,18 +13,6 @@ system_theme <- function() {
     )
 }
 
-skip_if_no_system_fonts <- function() {
-  testthat::skip_on_cran()
-  testthat::skip_if_not(
-    gdtools::font_family_exists("Arial", system_only = TRUE),
-    "Arial not available at system level"
-  )
-  testthat::skip_if_not(
-    gdtools::font_family_exists("Courier New", system_only = TRUE),
-    "Courier New not available at system level"
-  )
-}
-
 visual_renderers <- list(
   ragg = list(
     render = function(p, width, height, res) {
@@ -45,27 +33,7 @@ visual_renderers <- list(
       testthat::skip_if_not_installed("ragg")
     },
     tolerance = 0.001
-  ) #,
-  # cairo_pdf = list(
-  #   render = function(p, width, height, res) {
-  #     gdtools::font_set(sans = "Arial", mono = "Courier New")
-  #     pdf_path <- tempfile(fileext = ".pdf")
-  #     png_path <- tempfile(fileext = ".png")
-  #     grDevices::cairo_pdf(pdf_path, width = width, height = height)
-  #     on.exit(dev.off())
-  #     print(p)
-  #     dev.off()
-  #     on.exit()
-  #     img <- magick::image_read_pdf(pdf_path, density = res)
-  #     magick::image_write(img, png_path, format = "png")
-  #     png_path
-  #   },
-  #   skip = function() {
-  #     skip_if_no_system_fonts()
-  #     testthat::skip_if_not_installed("magick")
-  #   },
-  #   tolerance = 0.001
-  # )
+  )
 )
 
 # pixel box (columns, then rows) of the pure red ink of a plot, drawn by ragg

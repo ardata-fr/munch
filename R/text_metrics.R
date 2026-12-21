@@ -148,8 +148,9 @@ calc_chunk_metrics <- function(
     chunks$line_gap[is_text] <- chunks$descent[is_text] - ref_metrics$descent
 
     # Font-level max glyph extents from systemfonts (used for highlight rects).
-    # gdtools/Cairo ascent can be smaller than the actual glyph extent that
-    # ragg/systemfonts renderers use, so highlights need these bounds.
+    # The ascent given by gdtools is the one of the ink of the text, smaller
+    # than the extent of the tallest glyphs of the font, so highlights need
+    # these bounds.
     fi <- systemfonts::font_info(
       family = chunks$font.family[is_text],
       size = chunks$font.size[is_text]
