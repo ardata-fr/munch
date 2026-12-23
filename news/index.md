@@ -2,6 +2,8 @@
 
 ## munch 0.0.5
 
+CRAN release: 2026-12-21
+
 ### Changes
 
 - `portable_pdf()`, the PDF device of the package ‘portable’ (on GitHub,
