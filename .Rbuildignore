@@ -8,3 +8,5 @@
 ^\.github$
 ^CONTRIBUTING\.md$
 ^Rplots\.pdf$
+^tests/testthat/_problems$
+^tests/testthat/testthat-problems\.rds$

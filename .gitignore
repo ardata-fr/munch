@@ -6,3 +6,5 @@
 inst/doc
 docs
 pkgdown
+tests/testthat/_problems/
+tests/testthat/testthat-problems.rds
